@@ -99,7 +99,7 @@ address = "Hai Phong"
 
 [lockscreen]
 blur_intensity = 0.34999999999999998
-wallpaper = "/home/neo/neoconf/nixos/assets/wallpapers/cyberpunk.png"
+wallpaper = "/home/neo/nixbox/assets/wallpapers/cyberpunk.png"
 
 [lockscreen_widgets]
 enabled = false
@@ -237,10 +237,10 @@ wallpaper_scheme = "m3-content"
 fill_mode = "fit"
 
     [wallpaper.default]
-    path = "/home/neo/neoconf/nixos/assets/wallpapers/nord-aurora.png"
+    path = "/home/neo/nixbox/assets/wallpapers/nord-aurora.png"
 
     [wallpaper.last]
-    path = "/home/neo/neoconf/nixos/assets/wallpapers/nord-aurora.png"
+    path = "/home/neo/nixbox/assets/wallpapers/nord-aurora.png"
 
 [weather]
 unit = "metric"
@@ -273,7 +273,7 @@ format = "{:%A, %b %d, %Y - %H:%M}"
 enabled = true
 
 [widget.launcher]
-custom_image = "/home/neo/neoconf/nixos/assets/icon/nixos.png"
+custom_image = "/home/neo/nixbox/assets/icon/nixos.png"
 glyph = "brand-snowflake"
 scale = 1
 
@@ -294,5 +294,5 @@ enabled = true
 enabled = true
 
 [widget.weather]
-font_scale = 1 
+font_scale = 1
 scale = 1

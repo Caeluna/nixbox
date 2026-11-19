@@ -9,6 +9,7 @@
       dotfiles.apps = [
         "ghostty"
         "fastfetch"
+        "yazi"
       ];
 
       home.packages = with pkgs; [
