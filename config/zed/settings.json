@@ -1,0 +1,28 @@
+{
+  "proxy": "",
+  "project_panel": {
+    "dock": "left"
+  },
+  "base_keymap": "Zed",
+  "icon_theme": {
+    "mode": "dark",
+    "light": "Zed (Default)",
+    "dark": "Zed (Default)"
+  },
+  "cli_default_open_behavior": "existing_window",
+  "agent": {
+    "default_model": {
+      "enable_thinking": false,
+      "model": "qwen2.5-coder:7b",
+      "provider": "ollama"
+    }
+  },
+  "theme": {
+    "dark": "Ayu Dark",
+    "light": "Ayu Light",
+    "mode": "dark"
+  },
+  "ui_font_size": 14,
+  "vim_mode": false,
+  "window_title_format": "${projectName}${separator}${fileName}"
+}
