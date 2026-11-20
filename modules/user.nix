@@ -28,8 +28,7 @@ in
         users.${username}.imports = [ config.flake.modules.homeManager.base ];
       };
     };
-
-  flake.modules.homeManager.dotfiles =
+flake.modules.homeManager.dotfiles =
     { config, lib, ... }:
     let
       cfg = config.dotfiles;
@@ -48,7 +47,8 @@ in
         source = config.lib.file.mkOutOfStoreSymlink "${cfg.dir}/${path}";
       });
     };
-  # What the user's home contains on every machine; hosts add extras.
+
+    # What the user's home contains on every machine; hosts add extras.
   flake.modules.homeManager.base = {
     imports = with config.flake.modules.homeManager; [
       dotfiles
