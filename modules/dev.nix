@@ -2,19 +2,10 @@
   flake.modules.homeManager.dev =
     { pkgs, ... }:
     {
-      # Configs live in the repo and are linked into ~/.config (see user.nix)
-      dotfiles.apps = [
-        "zed"
-        "nvim"
-      ];
-
       programs = {
         git = {
           enable = true;
-          settings.user = {
-            name = "Neo";
-            email = "wheelhousemaris@gmail.com";
-          };
+
         };
         zed-editor.enable = true;
         neovim = {

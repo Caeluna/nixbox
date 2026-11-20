@@ -31,25 +31,23 @@ in
 
   flake.modules.homeManager.dotfiles =
     { config, lib, ... }:
+    let
+      cfg = config.dotfiles;
+      src = ../config;
+      files = map (p: lib.removePrefix "${toString src}/" (toString p)) (
+        lib.filesystem.listFilesRecursive src
+      );
+    in
     {
-      options.dotfiles = {
-        dir = lib.mkOption {
-          type = lib.types.str;
-          default = "${config.home.homeDirectory}/nixbox/config";
-          description = "Absolute path of the checked-out directory holding the app configs.";
-        };
-        apps = lib.mkOption {
-          type = lib.types.listOf lib.types.str;
-          default = [ ];
-          description = "Apps whose ~/.config/<name> is a symlink to <dir>/<name>.";
-        };
+      options.dotfiles.dir = lib.mkOption {
+        type = lib.types.str;
+        default = "${config.home.homeDirectory}/nixbox/config";
       };
 
-      config.xdg.configFile = lib.genAttrs config.dotfiles.apps (app: {
-        source = config.lib.file.mkOutOfStoreSymlink "${config.dotfiles.dir}/${app}";
+      config.xdg.configFile = lib.genAttrs files (path: {
+        source = config.lib.file.mkOutOfStoreSymlink "${cfg.dir}/${path}";
       });
     };
-
   # What the user's home contains on every machine; hosts add extras.
   flake.modules.homeManager.base = {
     imports = with config.flake.modules.homeManager; [

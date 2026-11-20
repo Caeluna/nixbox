@@ -68,14 +68,6 @@
       inputs.umbriel.homeModules.default
       inputs.luciole.homeModules.default
     ];
-
-    # Configs live in the repo and are linked into ~/.config (see user.nix)
-    dotfiles.apps = [
-      "umbriel"
-      "noctalia"
-      "greeter"
-    ];
-
     programs.umbriel.enable = true;
     programs.noctalia.enable = true;
 

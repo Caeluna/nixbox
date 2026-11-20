@@ -2,15 +2,6 @@
   flake.modules.homeManager.shell =
     { pkgs, ... }:
     {
-      # Configs live in the repo and are linked into ~/.config (see user.nix).
-      # fastfetch: package only, so do not use programs.fastfetch here.
-      # yazi is not linked: programs.yazi generates keymap.toml and plugins/
-      # inside ~/.config/yazi, which would clash with a whole-directory link.
-      dotfiles.apps = [
-        "ghostty"
-        "fastfetch"
-      ];
-
       home.packages = with pkgs; [
         unar
         fastfetch
