@@ -50,12 +50,27 @@ layout.mode = "master"
 "Mod+L" = "window-focus-right"
 "Mod+F1" = "window-focus-next"
 
+"Mod+a" = "window-focus-left"
+"Mod+s" = "window-focus-down"
+"Mod+w" = "window-focus-up"
+"Mod+d" = "window-focus-right"
+
+
 # Move windows
 "Mod+Shift+Left" = "column-move-left"
 "Mod+Shift+Right" = "column-move-right"
 "Mod+Shift+Up" = "window-move-up"
 "Mod+Shift+Down" = "window-move-down"
 
+"Mod+Shift+a" = "column-move-left"
+"Mod+Shift+d" = "column-move-right"
+"Mod+Shift+w" = "window-move-up"
+"Mod+Shift+s" = "window-move-down"
+
+
+# screenshot
+"Mod+Ctrl+S" = "spawn noctalia msg screenshot-region"
+"Print" = "spawn noctalia msg screenshot-fullscreen"
 # Layout
 "Mod+F" = { action = "window-toggle-fullscreen", repeat = false }
 "Mod+R" = "window-cycle-primary-extent"
