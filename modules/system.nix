@@ -25,6 +25,7 @@
           enable = true;
           allowedTCPPorts = [
             3000
+            21118 # rustdesk direct IP
           ];
         };
       };
