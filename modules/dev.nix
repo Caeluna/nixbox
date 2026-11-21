@@ -5,7 +5,18 @@
       programs = {
         git = {
           enable = true;
-
+          settings = {
+            user = {
+              name = "Caeluna";
+              email = "224173892+Caeluna@users.noreply.github.com";
+            };
+            init.defaultBranch = "main";
+            push.autoSetupRemote = true;
+            pull.rebase = false;
+            fetch.prune = true;
+            merge.conflictstyle = "zdiff3";
+            core.editor = "nvim";
+          };
         };
         zed-editor.enable = true;
         neovim = {
