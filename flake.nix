@@ -31,14 +31,14 @@
 
     noctalia = {
       url = "github:noctalia-dev/noctalia/cachix";
-      inputs.nixpkgs.follows = "nixpkgs";
+      #inputs.nixpkgs.follows = "nixpkgs";
     };
 
     umbriel.url = "github:noctalia-dev/umbriel/cachix";
 
     luciole = {
-      url = "github:noctalia-dev/luciole";
-      inputs.nixpkgs.follows = "nixpkgs";
+      url = "github:noctalia-dev/luciole/cachix";
+      #inputs.nixpkgs.follows = "nixpkgs";
     };
 
     zen-browser = {
