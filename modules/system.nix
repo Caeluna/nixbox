@@ -36,22 +36,22 @@
         enable = true;
         powerOnBoot = true;
       };
-      hardware.enableRedistributableFirmware = true;
+      # Enable OpenGL/Vulkan(Mesa)
       hardware.graphics.enable = true;
+      # Firmware for Wifi/Bluetooth and GPU
+      hardware.enableRedistributableFirmware = true;
+      #Print service
       services.printing.enable = true;
 
       # Locale and Vietnamese input method
       time.timeZone = "Asia/Ho_Chi_Minh";
       i18n = {
         defaultLocale = "en_US.UTF-8";
-
         inputMethod = {
           enable = true;
           type = "fcitx5";
-
           fcitx5 = {
             waylandFrontend = true;
-
             addons = with pkgs; [
               fcitx5-bamboo
             ];
@@ -101,4 +101,9 @@
         ];
       };
     };
+
+  flake.modules.nixos.intel-graphics = { pkgs, ... }: {
+    hardware.graphics.extraPackages = [ pkgs.intel-media-driver ];
+  };
+
 }

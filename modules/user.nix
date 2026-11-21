@@ -29,7 +29,7 @@ in
       };
     };
 
-    # What the user's home contains on every machine; hosts add extras.
+  # What the user's home contains on every machine; hosts add extras.
   flake.modules.homeManager.base = {
     imports = with config.flake.modules.homeManager; [
       dotfiles

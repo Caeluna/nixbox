@@ -6,6 +6,7 @@ in
   imports = [
     ./hardware-configuration.nix
     modules.nixos.base
+    modules.nixos.intel-graphics
   ];
 
   networking.hostName = "ms";
