@@ -28,8 +28,9 @@ in
     '';
   };
 
-  #enable fprintd and disable it at sudo
+  #enable fprintd and disable it at sudo and login
   services.fprintd.enable = true;
   services.fwupd.enable = true;
   security.pam.services.sudo.fprintAuth = false;
+  security.pam.services.login.fprintAuth = false;
 }
