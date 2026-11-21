@@ -14,4 +14,22 @@ in
   home-manager.users.${username} = {
     home.stateVersion = "26.05";
   };
+
+  # Set charge threshold 1 time when start
+  systemd.services.battery-threshold = {
+    wantedBy = [ "multi-user.target" ];
+    serviceConfig = {
+      Type = "oneshot";
+      RemainAfterExit = true;
+    };
+    script = ''
+      echo 70 > /sys/class/power_supply/BAT0/charge_control_start_threshold
+      echo 80 > /sys/class/power_supply/BAT0/charge_control_end_threshold
+    '';
+  };
+
+  #enable fprintd and disable it at sudo
+  services.fprintd.enable = true;
+  services.fwupd.enable = true;
+  security.pam.services.sudo.fprintAuth = false;
 }
