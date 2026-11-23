@@ -41,6 +41,7 @@ in
       removable-storage
       flatpak
       winapps
+      filen-sync
     ];
   };
 }

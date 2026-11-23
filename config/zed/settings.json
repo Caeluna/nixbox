@@ -1,13 +1,13 @@
 {
   "bottom_dock_layout": "full",
   "status_bar": {
-    "show_active_file": true
+    "show_active_file": true,
   },
   "prettier": {
     "allowed": true,
   },
   "format_on_save": "on",
-  "formatter": "prettier",
+  "formatter": "language_server",
   "proxy": "",
   "project_panel": {
     "dock": "left",
@@ -23,7 +23,7 @@
     "dock": "right",
     "default_model": {
       "enable_thinking": false,
-      "model": "qwen3-coder:30b",
+      "model": "qwen2.5-coder:14b",
       "provider": "ollama",
     },
   },
