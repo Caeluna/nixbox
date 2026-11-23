@@ -4,6 +4,7 @@
     {
       home.packages = with pkgs; [
         nixd
+        nixfmt
       ];
       programs = {
         git = {

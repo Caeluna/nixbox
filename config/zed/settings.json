@@ -1,4 +1,14 @@
 {
+  "languages": {
+    "Nix": {
+      "language_servers": ["nixd", "!nil"],
+      "formatter": {
+        "external": {
+          "command": "nixfmt",
+        },
+      },
+    },
+  },
   "bottom_dock_layout": "full",
   "status_bar": {
     "show_active_file": true,
@@ -7,7 +17,6 @@
     "allowed": true,
   },
   "format_on_save": "on",
-  "formatter": "language_server",
   "proxy": "",
   "project_panel": {
     "dock": "left",

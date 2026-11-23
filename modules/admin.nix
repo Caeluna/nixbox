@@ -35,7 +35,10 @@
       };
 
       users.users.${username} = {
-        extraGroups = ["wireshark" "dialout" ];
+        extraGroups = [
+          "wireshark"
+          "dialout"
+        ];
         openssh.authorizedKeys.keys = [
           "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICAXn2b09CHrPOjHykATQp02vaEUv7T0u5ZFUGthhB+M neo@ws"
           "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEOl7GqzGeKTTeydYgmJu7kEYAL4s+SPWfVuxGfdID83 neo@ms"
@@ -64,7 +67,10 @@
       # USB passthrough via SPICE
       virtualisation.spiceUSBRedirection.enable = true;
 
-      users.users.${username}.extraGroups = [ "libvirtd" "kvm" ];
+      users.users.${username}.extraGroups = [
+        "libvirtd"
+        "kvm"
+      ];
     };
 
   # Remote support

@@ -135,13 +135,15 @@
       };
     };
   };
-  flake.modules.homeManager.winapps = { pkgs, ... }:
-  let
-    system = pkgs.stdenv.hostPlatform.system;
-  in {
-    home.packages = [
-      inputs.winapps.packages.${system}.winapps
-      inputs.winapps.packages.${system}.winapps-launcher
-    ];
-  };
+  flake.modules.homeManager.winapps =
+    { pkgs, ... }:
+    let
+      system = pkgs.stdenv.hostPlatform.system;
+    in
+    {
+      home.packages = [
+        inputs.winapps.packages.${system}.winapps
+        inputs.winapps.packages.${system}.winapps-launcher
+      ];
+    };
 }
