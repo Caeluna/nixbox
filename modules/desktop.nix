@@ -45,21 +45,58 @@
 
       # Font
       fonts = {
-        fontconfig.enable = true;
+        enableDefaultPackages = true;
+        fontDir.enable = true;
+
+        fontconfig = {
+          enable = true;
+          defaultFonts = {
+            sansSerif = [
+              "Inter"
+              "Roboto"
+              "DejaVu Sans"
+            ];
+            serif = [
+              "Liberation Serif"
+              "DejaVu Serif"
+            ];
+            monospace = [
+              "JetBrains Mono"
+              "Fira Code"
+            ];
+            emoji = [ "Noto Color Emoji" ];
+          };
+        };
+
         packages = with pkgs; [
+          # Windows compatibility (MS fonts cổ điển & Vista)
+          corefonts
+          vista-fonts
+          liberation_ttf
+          carlito # Thay thế tương thích metric cho Calibri
+          caladea # Thay thế tương thích metric cho Cambria
+
+          # Programming
           cascadia-code
           jetbrains-mono
           fira-code
           hack-font
           nerd-fonts.jetbrains-mono
+
+          # UI fonts
           inter
           roboto
+
+          # Unicode and multilingual
           noto-fonts
           noto-fonts-cjk-sans
           noto-fonts-color-emoji
+
+          # Symbols
           font-awesome
         ];
       };
+
     };
 
   flake.modules.homeManager.desktop = {
