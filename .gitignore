@@ -3,4 +3,4 @@ config/yazi/state/
 config/yazi/keymap.toml
 config/zed/themes/
 config/zed/keymap.json
-config/winapps/config.conf
+config/winapps/winapps.conf
