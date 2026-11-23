@@ -40,6 +40,7 @@ in
       admin
       removable-storage
       flatpak
+      winapps
     ];
   };
 }
