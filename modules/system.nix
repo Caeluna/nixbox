@@ -5,6 +5,10 @@
       "nix-command"
       "flakes"
     ];
+    nix.settings.trusted-users = [
+      "root"
+      "${username}"
+    ];
   };
   flake.modules.nixos.boot = { pkgs, ... }: {
     boot.loader = {
