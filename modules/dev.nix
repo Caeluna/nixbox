@@ -23,6 +23,7 @@
             core.editor = "nvim";
           };
         };
+        codex.enable = true;
         zed-editor.enable = true;
         neovim = {
           enable = true;
