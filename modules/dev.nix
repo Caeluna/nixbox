@@ -1,10 +1,11 @@
+{ username, ... }:
 {
-  flake.modules.homeManager.dev =
-    { pkgs, ... }:
-    {
+  flake.modules.nixos.dev = { pkgs, ... }: {
+    home-manager.users.${username} = {
       home.packages = with pkgs; [
         nixd
         nixfmt
+        nodejs
       ];
       programs = {
         git = {
@@ -30,7 +31,7 @@
           vimAlias = true;
           sideloadInitLua = true;
           extraPackages = with pkgs; [
-            nil # Nix LSP
+            nixd # Nix LSP
             nixfmt
             lua-language-server
             typescript-language-server
@@ -57,14 +58,5 @@
         };
       };
     };
-
-  # Web development (only on hosts that import it)
-  flake.modules.homeManager.dev-web =
-    { pkgs, ... }:
-    {
-      home.packages = with pkgs; [
-        nodejs
-        pnpm
-      ];
-    };
+  };
 }

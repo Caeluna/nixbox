@@ -1,4 +1,4 @@
-{ inputs, username, ... }:
+{ username, inputs, ... }:
 let
   inherit (inputs.self) modules;
 in
@@ -6,17 +6,13 @@ in
   imports = [
     ./hardware-configuration.nix
     modules.nixos.base
+    modules.nixos.intel-graphics
     modules.nixos.gaming
-    modules.nixos.ai
+    modules.nixos.ollama
   ];
-
   networking.hostName = "ws";
   system.stateVersion = "26.05";
-
   home-manager.users.${username} = {
-    imports = [
-      modules.homeManager.dev-web
-    ];
     home.stateVersion = "26.05";
   };
 }

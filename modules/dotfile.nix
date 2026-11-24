@@ -1,17 +1,12 @@
-{
-  flake.modules.homeManager.dotfiles =
-    { config, lib, ... }:
-    let
-      cfg = config.dotfiles;
-    in
-    {
+{ username, ... }: {
+  flake.modules.nixos.dotfiles = { ... }: {
+    home-manager.users.${username} = { config, lib, ... }: {
       options.dotfiles.dir = lib.mkOption {
         type = lib.types.str;
         default = "${config.home.homeDirectory}/nixbox/config";
       };
-
       config.home.activation.dotfiles = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-        src="${cfg.dir}"
+        src="${config.dotfiles.dir}"
         src="''${src%/}"
         dst="${config.xdg.configHome}"
 
@@ -72,4 +67,5 @@
         fi
       '';
     };
+  };
 }

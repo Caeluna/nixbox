@@ -1,23 +1,22 @@
+{ username, ... }:
+
 {
-  flake.modules.homeManager.shell =
-    { pkgs, ... }:
-    {
+  flake.modules.nixos.cli = { pkgs, ... }: {
+    programs.fish.enable = true;
+    home-manager.users.${username} = {
       home.packages = with pkgs; [
         unar
         fastfetch
         btop
       ];
-
       programs = {
         fish = {
           enable = true;
           shellAliases = {
             ndg = "sudo nix-env --profile /nix/var/nix/profiles/system --delete-generations";
-            ngc = "sudo nix-collect-garbage";
+            ncg = "sudo nix-collect-garbage";
           };
-          interactiveShellInit = ''
-            set fish_greeting
-          '';
+          interactiveShellInit = "set fish_greeting";
         };
         ghostty = {
           enable = true;
@@ -134,4 +133,5 @@
         };
       };
     };
+  };
 }
