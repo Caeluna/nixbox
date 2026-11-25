@@ -44,8 +44,7 @@
           ];
           plugins = with pkgs.vimPlugins; [
             catppuccin-nvim
-            ayu-theme
-            ayu-vim
+            neovim-ayu
             nvim-web-devicons
             lualine-nvim
             telescope-nvim

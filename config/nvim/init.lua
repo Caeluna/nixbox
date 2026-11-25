@@ -24,9 +24,9 @@ o.clipboard = "unnamedplus"
 o.mouse = "a"
 
 -- Giao diện
-require("ayu_dark")
-vim.cmd.colorscheme("ayu_dark")
-require("lualine").setup({ options = { theme = "ayu_dark" } })
+require("ayu").setup({mirage = false,})
+vim.cmd.colorscheme("ayu-dark")
+require("lualine").setup({options = {theme = "ayu_dark",},})
 require("which-key").setup()
 
 -- Treesitter (grammar do Nix cung cấp, chỉ cần bật highlight)

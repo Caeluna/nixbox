@@ -104,10 +104,35 @@
   };
 
   flake.modules.nixos.winapps = { pkgs, ... }: {
-    home-manager.users.${username}.home.packages =
-      with inputs.winapps.packages.${pkgs.stdenv.hostPlatform.system}; [
+    home-manager.users.${username} = { config, ... }: {
+      imports = [ inputs.sops-nix.homeManagerModules.sops ];
+
+      home.packages = with inputs.winapps.packages.${pkgs.stdenv.hostPlatform.system}; [
         winapps
         winapps-launcher
       ];
+
+      sops = {
+        age.keyFile = "${config.xdg.configHome}/sops/age/keys.txt";
+        defaultSopsFile = inputs.self + "/secrets/winapps.yaml";
+
+        secrets."winapps/user" = { };
+        secrets."winapps/password" = { };
+
+        templates."winapps.conf" = {
+          path = "${config.xdg.configHome}/winapps/winapps.conf";
+          content = ''
+            RDP_USER="${config.sops.placeholder."winapps/user"}"
+            RDP_PASS="${config.sops.placeholder."winapps/password"}"
+            RDP_DOMAIN=""
+            RDP_IP=""
+            WAFLAVOR="libvirt"
+            VM_NAME="10"
+            AUTOPAUSE="on"
+            AUTOPAUSE_TIME="300"
+          '';
+        };
+      };
+    };
   };
 }
