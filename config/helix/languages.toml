@@ -1,0 +1,79 @@
+[language-server.nixd]
+command = "nixd"
+
+[language-server.nixd.config.nixd.nixpkgs]
+expr = 'import (builtins.getFlake "/home/neo/nixbox").inputs.nixpkgs { }'
+
+[language-server.nixd.config.nixd.options.nixos]
+expr = '''
+let
+  host = builtins.replaceStrings [ "\n" ] [ "" ] (builtins.readFile "/etc/hostname");
+in
+(builtins.getFlake "/home/neo/nixbox").nixosConfigurations.${host}.options
+'''
+
+[language-server.nixd.config.nixd.options.home-manager]
+expr = '''
+let
+  host = builtins.replaceStrings [ "\n" ] [ "" ] (builtins.readFile "/etc/hostname");
+in
+(builtins.getFlake "/home/neo/nixbox").nixosConfigurations.${host}.options.home-manager.users.type.getSubOptions [ ]
+'''
+
+[[language]]
+name = "nix"
+auto-format = true
+language-servers = ["nixd"]
+formatter = { command = "nixfmt" }
+
+# ---------- Next.js: Biome (lint + format), TypeScript LS cho type/gợi ý ----------
+[language-server.biome]
+command = "biome"
+args = ["lsp-proxy"]
+
+[[language]]
+name = "typescript"
+auto-format = true
+language-servers = ["typescript-language-server", "biome"]
+formatter = { command = "biome", args = ["format", "--stdin-file-path=file.ts"] }
+
+[[language]]
+name = "tsx"
+auto-format = true
+language-servers = ["typescript-language-server", "biome", "tailwindcss-ls"]
+formatter = { command = "biome", args = ["format", "--stdin-file-path=file.tsx"] }
+
+[[language]]
+name = "javascript"
+auto-format = true
+language-servers = ["typescript-language-server", "biome"]
+formatter = { command = "biome", args = ["format", "--stdin-file-path=file.js"] }
+
+[[language]]
+name = "jsx"
+auto-format = true
+language-servers = ["typescript-language-server", "biome", "tailwindcss-ls"]
+formatter = { command = "biome", args = ["format", "--stdin-file-path=file.jsx"] }
+
+[[language]]
+name = "json"
+auto-format = true
+language-servers = ["biome"]
+formatter = { command = "biome", args = ["format", "--stdin-file-path=file.json"] }
+
+[[language]]
+name = "css"
+auto-format = true
+language-servers = ["vscode-css-language-server", "biome"]
+formatter = { command = "biome", args = ["format", "--stdin-file-path=file.css"] }
+
+# ---------- HTML / Markdown: Biome chưa phủ tốt, dùng prettier ----------
+[[language]]
+name = "html"
+auto-format = true
+formatter = { command = "prettier", args = ["--stdin-filepath", "file.html"] }
+
+[[language]]
+name = "markdown"
+auto-format = true
+formatter = { command = "prettier", args = ["--stdin-filepath", "file.md"] }

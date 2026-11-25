@@ -1,0 +1,74 @@
+theme = "catppuccin_mocha"
+
+[editor]
+mouse = true
+middle-click-paste = true
+scrolloff = 5
+scroll-lines = 3
+
+line-number = "relative"
+cursorline = true
+cursorcolumn = false
+
+bufferline = "multiple"
+color-modes = true
+true-color = true
+rulers = [100]
+
+auto-completion = true
+auto-info = true
+auto-pairs = true
+auto-format = true
+completion-trigger-len = 2
+completion-timeout = 250
+preview-completion-insert = true
+
+clipboard-provider = "wayland"
+
+insert-final-newline = true
+trim-trailing-whitespace = true
+atomic-save = true
+
+indent-heuristic = "hybrid"
+
+gutters = ["diagnostics", "spacer", "line-numbers", "spacer", "diff"]
+
+popup-border = "all"
+
+[editor.cursor-shape]
+insert = "bar"
+normal = "block"
+select = "underline"
+
+[editor.file-picker]
+hidden = true
+git-ignore = true
+ignore = true
+parents = true
+
+[editor.indent-guides]
+render = true
+character = "┊"
+skip-levels = 1
+
+[editor.soft-wrap]
+enable = false
+
+[editor.statusline]
+left = ["mode", "spinner", "file-name", "file-modification-indicator"]
+center = []
+right = ["diagnostics", "selections", "position", "file-encoding", "file-line-ending", "file-type"]
+separator = "│"
+
+[editor.statusline.mode]
+normal = "NORMAL"
+insert = "INSERT"
+select = "SELECT"
+
+[editor.lsp]
+display-messages = true
+display-inlay-hints = true
+
+[editor.search]
+smart-case = true
+wrap-around = true

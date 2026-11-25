@@ -1,5 +1,5 @@
 {
-  description = "neoconf: NUN stack with flake and home-manager";
+  description = "NixOS config with flake and home-manager";
 
   nixConfig = {
     extra-substituters = [
@@ -60,13 +60,10 @@
     };
   };
 
-  # The only file in the repo that is not a flake-parts module.
-  # Every *.nix file under ./modules is picked up by import-tree.
   outputs =
     inputs:
     inputs.flake-parts.lib.mkFlake { inherit inputs; } {
       systems = [ "x86_64-linux" ];
-
       imports = [
         inputs.flake-parts.flakeModules.modules
         (inputs.import-tree ./modules)
