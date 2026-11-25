@@ -25,6 +25,7 @@
         };
         codex.enable = true;
         zed-editor.enable = true;
+        helix.enable = true;
         neovim = {
           enable = true;
           defaultEditor = true;
