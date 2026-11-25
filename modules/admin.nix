@@ -49,7 +49,9 @@
     programs.virt-manager.enable = true;
     virtualisation.libvirtd = {
       enable = true;
+      onBoot = "ignore";
       onShutdown = "shutdown";
+      shutdownTimeout = 10;
       qemu = {
         package = pkgs.qemu_kvm;
         runAsRoot = true;
