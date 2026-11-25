@@ -41,14 +41,21 @@
 
         folders = {
           "documents" = {
-            path = "/home/neo/Documents";
+            path = "/home/${username}/Documents";
             devices = [
               "ws"
               "ms"
             ];
           };
           "pictures" = {
-            path = "/home/neo/Pictures";
+            path = "/home/${username}/Pictures";
+            devices = [
+              "ws"
+              "ms"
+            ];
+          };
+          "data" = {
+            path = "/home/${username}/Data";
             devices = [
               "ws"
               "ms"
