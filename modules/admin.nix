@@ -25,7 +25,10 @@
     };
     networking.firewall.allowedTCPPorts = [ 21118 ];
     home-manager.users.${username} = {
-      home.packages = [ pkgs.rustdesk-flutter ];
+      home.packages = with pkgs; [
+        rustdesk-flutter
+        wl-clipboard
+      ];
     };
   };
   flake.modules.nixos.openssh = { ... }: {

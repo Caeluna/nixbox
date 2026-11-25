@@ -32,6 +32,7 @@
       winapps
       defaultapps
       office
+      syncthing
       filen-sync
     ];
   };
