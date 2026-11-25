@@ -1,6 +1,5 @@
 { username, ... }: {
   flake.modules.nixos.filen-sync = { ... }: {
-    users.users.${username}.linger = true; # NixOS: keep service run without login
     home-manager.users.${username}.systemd.user.services.filen-sync = {
       Unit = {
         Description = "Filen Cloud Sync";

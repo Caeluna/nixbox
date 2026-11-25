@@ -13,6 +13,7 @@ in
       description = "Neo";
       extraGroups = [ "wheel" ];
       shell = pkgs.fish;
+      linger = true;
     };
     home-manager = {
       useGlobalPkgs = true;
