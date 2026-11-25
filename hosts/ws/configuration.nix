@@ -6,9 +6,10 @@ in
   imports = [
     ./hardware-configuration.nix
     modules.nixos.base
-    modules.nixos.intel-graphics
+    modules.nixos.amd-graphics
     modules.nixos.gaming
     modules.nixos.ollama
+    modules.nixos.filen-sync
   ];
   networking.hostName = "ws";
   system.stateVersion = "26.05";

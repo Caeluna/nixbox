@@ -35,8 +35,8 @@
 
       settings = {
         devices = {
-          ws.id = "AKP46RR-2Z4T3C7-XIPNIH6-ITM4DPQ-IQWNUWU-4RO27GN-4FFSEQT-RBROOAH";
-          ms.id = "ID-CUA-MS";
+          ms.id = "AKP46RR-2Z4T3C7-XIPNIH6-ITM4DPQ-IQWNUWU-4RO27GN-4FFSEQT-RBROOAH";
+          ws.id = "2PZXX4D-Q3CIQG6-DYVJX2X-O3QAK5Z-SY7LASC-Y2QM2HN-TYPAP46-ET2R6QZ";
         };
 
         folders = {

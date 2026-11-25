@@ -10,8 +10,8 @@
         ExecStart = builtins.concatStringsSep " " [
           "%h/.local/bin/filen"
           "sync"
-          "%h/Documents/TechDoc:/Documents/TechDoc"
-          "%h/Pictures:/Pictures"
+          "%h/Documents:localBackup:/Documents"
+          "%h/Pictures:localBackup:/Pictures"
           "--continuous"
         ];
         Restart = "on-failure";
