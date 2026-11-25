@@ -35,7 +35,7 @@
 
       settings = {
         devices = {
-          ws.id = "ID-CUA-WS";
+          ws.id = "AKP46RR-2Z4T3C7-XIPNIH6-ITM4DPQ-IQWNUWU-4RO27GN-4FFSEQT-RBROOAH";
           ms.id = "ID-CUA-MS";
         };
 
