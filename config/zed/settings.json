@@ -4,28 +4,53 @@
       "language_servers": ["nixd", "!nil"],
       "formatter": {
         "external": {
-          "command": "nixfmt"
-        }
-      }
-    }
+          "command": "nixfmt",
+        },
+      },
+    },
+  },
+  "lsp": {
+    "lua-language-server": {
+      "settings": {
+        "Lua": {
+          "diagnostics": {
+            "globals": ["vim"],
+          },
+        },
+      },
+    },
+    "json-language-server": {
+      "settings": {
+        "json": {
+          "schemas": [
+            {
+              "fileMatch": ["*.jsonc"],
+              "schema": {
+                "allowTrailingCommas": true,
+              },
+            },
+          ],
+        },
+      },
+    },
   },
   "bottom_dock_layout": "full",
   "status_bar": {
-    "show_active_file": true
+    "show_active_file": true,
   },
   "prettier": {
-    "allowed": true
+    "allowed": true,
   },
   "format_on_save": "on",
   "proxy": "",
   "project_panel": {
-    "dock": "left"
+    "dock": "left",
   },
   "base_keymap": "Zed",
   "icon_theme": {
     "mode": "dark",
     "light": "Zed (Default)",
-    "dark": "Zed (Default)"
+    "dark": "Zed (Default)",
   },
   "cli_default_open_behavior": "existing_window",
   "agent": {
@@ -33,15 +58,15 @@
     "default_model": {
       "enable_thinking": false,
       "model": "qwen2.5-coder:14b",
-      "provider": "ollama"
-    }
+      "provider": "ollama",
+    },
   },
   "theme": {
     "dark": "Ayu Dark",
     "light": "Ayu Light",
-    "mode": "dark"
+    "mode": "dark",
   },
   "ui_font_size": 14,
   "vim_mode": false,
-  "window_title_format": "${projectName}${separator}${fileName}"
+  "window_title_format": "${projectName}${separator}${fileName}",
 }
