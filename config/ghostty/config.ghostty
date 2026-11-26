@@ -2,11 +2,7 @@
 font-family = "JetBrainsMono Nerd Font"
 
 # --- Window ---
-window-width = 96
-window-height = 25
 window-save-state = never
-window-padding-x = 14
-window-padding-y = 12
 window-padding-balance = true
 window-decoration = false
 

@@ -1,13 +1,17 @@
 # umbriel settings
 
 [general]
-autostart = ["noctalia", "ghostty"]
+autostart = ["noctalia", "foot"]
 
 [layout]
 gap = 2
 
 [input.keyboard]
 layout = "us"
+
+[[window_rule]]
+match.app_id = "^(com\\.mitchellh\\.ghostty|foot|kitty|alacritty)$"
+default_scrolling_extent = 0.3333333
 
 [output.DP-2]
 workspaces = 4
@@ -31,7 +35,7 @@ layout.mode = "master"
 [keybinds]
 
 # Applications
-"Mod+Return" = { action = "spawn ghostty", repeat = false }
+"Mod+Return" = { action = "spawn foot", repeat = false }
 "Mod" = "spawn noctalia msg panel-toggle launcher"
 
 # Window management

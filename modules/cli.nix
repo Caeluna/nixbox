@@ -18,6 +18,7 @@
           };
           interactiveShellInit = "set fish_greeting";
         };
+        foot.enable = true;
         ghostty = {
           enable = true;
           enableFishIntegration = true;
