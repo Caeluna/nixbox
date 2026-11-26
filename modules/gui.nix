@@ -105,19 +105,14 @@
 
   flake.modules.nixos.winapps = { pkgs, ... }: {
     home-manager.users.${username} = { config, ... }: {
-      imports = [ inputs.sops-nix.homeManagerModules.sops ];
-
       home.packages = with inputs.winapps.packages.${pkgs.stdenv.hostPlatform.system}; [
         winapps
         winapps-launcher
       ];
 
       sops = {
-        age.keyFile = "${config.xdg.configHome}/sops/age/keys.txt";
-        defaultSopsFile = inputs.self + "/secrets/winapps.yaml";
-
-        secrets."winapps/user" = { };
-        secrets."winapps/password" = { };
+        secrets."winapps/user".sopsFile = ../secrets/winapps.yaml;
+        secrets."winapps/password".sopsFile = ../secrets/winapps.yaml;
 
         templates."winapps.conf" = {
           path = "${config.xdg.configHome}/winapps/winapps.conf";
@@ -127,6 +122,10 @@
             RDP_DOMAIN=""
             RDP_IP=""
             WAFLAVOR="libvirt"
+            REMOVABLE_MEDIA="/run/media"
+            RDP_SCALE=100
+            MULTIMON="false"
+            DEBUG="true"
             VM_NAME="10"
             AUTOPAUSE="on"
             AUTOPAUSE_TIME="300"

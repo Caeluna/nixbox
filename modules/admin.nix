@@ -1,4 +1,4 @@
-{ username, ... }:
+{ username, inputs, ... }:
 {
   flake.modules.nixos.admin = { pkgs, ... }: {
     environment.systemPackages = with pkgs; [
@@ -66,6 +66,22 @@
     users.users.${username}.extraGroups = [
       "libvirtd"
       "kvm"
+    ];
+  };
+
+  flake.modules.nixos.sops = { config, ... }: {
+    imports = [ inputs.sops-nix.nixosModules.sops ];
+
+    sops.age = {
+      sshKeyPaths = [ "${config.users.users.${username}.home}/.ssh/id_ed25519" ];
+      generateKey = false;
+    };
+
+    home-manager.sharedModules = [
+      inputs.sops-nix.homeManagerModules.sops
+      ({ config, ... }: {
+        sops.age.sshKeyPaths = [ "${config.home.homeDirectory}/.ssh/id_ed25519" ];
+      })
     ];
   };
 }

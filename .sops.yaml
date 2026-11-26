@@ -1,6 +1,0 @@
-keys:
-  - &me age15rew4dm82qwfeqj9zl4n6lzg9q34d4vq8dvg68g7gql6nydcdagsm44ser
-creation_rules:
-  - path_regex: secrets/winapps\.yaml$
-    key_groups:
-      - age: [*me]

@@ -30,6 +30,7 @@
       virtualization
       flatpak
       winapps
+      sops
       defaultapps
       office
       syncthing
