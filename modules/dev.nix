@@ -3,10 +3,32 @@
   flake.modules.nixos.dev = { pkgs, ... }: {
     home-manager.users.${username} = {
       home.packages = with pkgs; [
+        # runtime
+        nodejs
+        pnpm
+
+        # Nix
         nixd
         nixfmt
-        nodejs
+        statix
+
+        # Lua
+        lua-language-server
+        stylua
+
+        # Web / Next.js
+        vtsls # Neovim (LazyVim), Zed
+        typescript-language-server # Helix mặc định dùng
+        vscode-langservers-extracted # html, css, json, eslint
+        tailwindcss-language-server
+        prettier
+
+        # công cụ cho editor
+        ripgrep
+        fd
+        lazygit
       ];
+
       programs = {
         git = {
           enable = true;
@@ -33,30 +55,9 @@
           vimAlias = true;
           sideloadInitLua = true;
           extraPackages = with pkgs; [
-            nixd # Nix LSP
-            nixfmt
-            lua-language-server
-            typescript-language-server
-            vscode-langservers-extracted # html, css, json
-            tailwindcss-language-server
-            ripgrep # telescope live_grep
-            fd
-          ];
-          plugins = with pkgs.vimPlugins; [
-            catppuccin-nvim
-            neovim-ayu
-            nvim-web-devicons
-            lualine-nvim
-            telescope-nvim
-            plenary-nvim
-            nvim-treesitter.withAllGrammars
-            nvim-lspconfig
-            blink-cmp
-            conform-nvim
-            gitsigns-nvim
-            oil-nvim
-            which-key-nvim
-            nvim-autopairs
+            curl
+            gcc
+            tree-sitter
           ];
         };
       };
