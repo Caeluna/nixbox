@@ -10,7 +10,6 @@
       btrfs
       openssh
       cli
-      fonts
       dotfiles
     ];
   };
@@ -18,6 +17,7 @@
   flake.modules.nixos.base = { ... }: {
     imports = with config.flake.modules.nixos; [
       core
+      fonts
       bluetooth
       fcitx5
       locale

@@ -11,7 +11,7 @@
         nixd
         nixfmt
         statix
-
+        deadnix
         # Lua
         lua-language-server
         stylua

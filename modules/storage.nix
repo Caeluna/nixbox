@@ -5,7 +5,7 @@
   # Filesystem tuning for the btrfs layout shared by the hosts
   flake.modules.nixos.btrfs = { lib, ... }: {
     # Add compress and noatime for hardware-configuration
-    fileSystems = lib.genAttrs [ "/" "/home" "/nix" "/var/lib/libvirt/images" "/swap" ] (_: {
+    fileSystems = lib.genAttrs [ "/" "/home" "/nix" "/swap" ] (_: {
       options = [
         "compress=zstd"
         "noatime"
@@ -17,8 +17,6 @@
         size = 8 * 1024;
       }
     ];
-    # Set C flag for VM images
-    systemd.tmpfiles.rules = [ "h /var/lib/libvirt/images - - - - =C" ];
   };
 
   # External drives: filesystems, mounting daemons and the user-level automounter
