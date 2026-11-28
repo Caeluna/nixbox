@@ -29,6 +29,7 @@
                 "@home".mountpoint = "/home";
                 "@nix".mountpoint = "/nix";
                 "@swap".mountpoint = "/swap";
+                "@vms".mountpoint = "/var/lib/libvirt/images";
               };
             };
           };
