@@ -10,14 +10,13 @@ in
 {
   imports = [
     (modulesPath + "/profiles/qemu-guest.nix") # driver virtio cho initrd
-    inputs.disko.nixosModules.disko
-    ./disk-config.nix
     ./hardware-configuration.nix
     modules.nixos.core
-    modules.nixos.server
+    modules.nixos.disko-btrfs
   ];
 
   networking.hostName = "trudy";
+  disko.devices.disk.main.device = "/dev/sda"; # kiểm tra bằng lsblk trước khi cài
   boot.kernelParams = [
     "console=tty1"
     "console=ttyAMA0,115200" # serial console OCI (ARM)

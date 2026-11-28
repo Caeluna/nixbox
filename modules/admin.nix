@@ -31,14 +31,17 @@
       ];
     };
   };
-  flake.modules.nixos.openssh = { ... }: {
+  flake.modules.nixos.openssh = { config, ... }: {
     services.openssh = {
       enable = true;
       settings = {
         PasswordAuthentication = false;
-        PermitRootLogin = "no";
+        # root chỉ đăng nhập bằng key, dùng để deploy từ xa
+        PermitRootLogin = "prohibit-password";
       };
     };
+    users.users.root.openssh.authorizedKeys.keys =
+      config.users.users.${username}.openssh.authorizedKeys.keys;
     users.users.${username}.openssh.authorizedKeys.keys = [
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICAXn2b09CHrPOjHykATQp02vaEUv7T0u5ZFUGthhB+M neo@ws"
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEOl7GqzGeKTTeydYgmJu7kEYAL4s+SPWfVuxGfdID83 neo@ms"
