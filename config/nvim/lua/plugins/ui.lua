@@ -1,4 +1,9 @@
 return {
+  -- Theme
+  -- { "Shatur/neovim-ayu" },
+  -- { "LazyVim/LazyVim", opts = { colorscheme = "ayu-dark" } },
+
+  -- Dashboard
   {
     "folke/snacks.nvim",
     opts = {

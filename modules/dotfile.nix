@@ -68,7 +68,7 @@
       '';
     };
   };
-  flake.modules.nixos.link-config = { ... }: {
+  flake.modules.nixos.link-config = _: {
     home-manager.users.${username} =
       { config, ... }:
       let
