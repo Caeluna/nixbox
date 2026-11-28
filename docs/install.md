@@ -7,6 +7,7 @@
 - [Choose a procedure](#choose-a-procedure)
 - [Disk layout](#disk-layout)
 - [Before you begin](#before-you-begin)
+- [Live installer disk space](#live-installer-disk-space)
 - [A. Remote install](#a-remote-install)
 - [B. USB install](#b-usb-install)
 - [C. Reinstall and keep data](#c-reinstall-and-keep-data)
@@ -46,6 +47,44 @@ The [`disko-btrfs`](../modules/disko.nix) module creates a GPT disk with a 1 GiB
 - [ ] Shut down VMs, then back up their images and definitions (`virsh dumpxml`).
 - [ ] Commit and push local changes.
 - [ ] Evaluate the target host without errors (see [Usage](../README.md#-usage)). For B, evaluate after step 5.
+
+## Live installer disk space
+
+The live USB keeps new store paths in RAM, in `/nix/.rw-store`, usually capped at half of the memory. A large desktop system such as `ws` or `ms` can fill it (`No space left on device`).
+
+If the disko step itself runs out of space before `/mnt` exists, first run `mount -o remount,size=75% /nix/.rw-store`.
+
+After the target disk is **mounted at `/mnt`**, run this as root before `nixos-install`. It adds temporary swap on the target disk, raises the cap and moves build files to the disk:
+
+```bash
+rm -f /mnt/swap/install-swap
+btrfs filesystem mkswapfile --size 16G /mnt/swap/install-swap
+swapon /mnt/swap/install-swap
+
+mount -o remount,size=24G /nix/.rw-store
+df -h /nix/.rw-store
+
+mkdir -p /mnt/install-tmp
+export TMPDIR=/mnt/install-tmp
+```
+
+Then install with the binary caches enabled. Otherwise Umbriel and Noctalia may be compiled from source, which needs far more space and time:
+
+```bash
+nixos-install --flake .#<host> \
+  --option extra-substituters "https://noctalia.cachix.org https://umbriel.cachix.org" \
+  --option extra-trusted-public-keys "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4= umbriel.cachix.org-1:JfNq/2yg2S6D6z4Z2dVSZrZlDPQTKtexB6GAVLD98nw="
+```
+
+When it finishes, remove the temporary files:
+
+```bash
+unset TMPDIR
+rm -rf /mnt/install-tmp
+swapoff /mnt/swap/install-swap && rm /mnt/swap/install-swap
+```
+
+If `swapoff` fails because memory is still in use, reboot first and delete `/swap/install-swap` from the installed system.
 
 ## A. Remote install
 
@@ -131,10 +170,9 @@ git commit -m "trudy: add hardware configuration"
    findmnt -R /mnt
    ```
 
-7. Install and set the user password:
+7. Follow [Live installer disk space](#live-installer-disk-space) to prepare, install and clean up. Then set the user password:
 
    ```bash
-   nixos-install --flake .#<host>
    nixos-enter --root /mnt -c 'passwd neo'
    ```
 
@@ -220,8 +258,11 @@ findmnt -R /mnt   # check /, /boot, /home, /nix, /swap and VM images
 
 nixos-generate-config --no-filesystems --root /mnt \
   --show-hardware-config > hosts/<host>/hardware-configuration.nix
+```
 
-nixos-install --flake .#<host>
+Next, follow [Live installer disk space](#live-installer-disk-space) to prepare, install and clean up. Then:
+
+```bash
 nixos-enter --root /mnt -c 'passwd neo'
 reboot
 ```
@@ -232,6 +273,7 @@ The existing `~/nixbox` is kept. Update it after booting, and commit the new har
 
 | Symptom | What to check |
 |---|---|
+| `No space left on device` during installation | See [Live installer disk space](#live-installer-disk-space); use `df -h` to find the full filesystem |
 | Conflicting `fileSystems` definitions | On disko hosts, `hardware-configuration.nix` must not declare filesystems |
 | `disk-main-*` not found | The disk was not created with this layout. Stop; do not try `format` mode |
 | No SSH after reboot | OCI serial console, IP address and security list |
