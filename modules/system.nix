@@ -48,6 +48,7 @@
     };
   };
   flake.modules.nixos.audio = { ... }: {
+    hardware.bluetooth.settings.General.ControllerMode = "bredr";
     services.pipewire = {
       enable = true;
       alsa.enable = true;
