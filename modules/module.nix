@@ -1,5 +1,4 @@
 { config, ... }: {
-  # Phần dùng chung cho mọi máy, không phụ thuộc bootloader hay layout ổ đĩa
   flake.modules.nixos.common = { ... }: {
     imports = with config.flake.modules.nixos; [
       nix

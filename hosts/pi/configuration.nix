@@ -15,7 +15,7 @@ in
   ];
 
   nixpkgs.hostPlatform = "aarch64-linux";
-  networking.hostName = "pi4";
+  networking.hostName = "pi";
 
   # profiles/base.nix bật ZFS; Pi không cần, và ZFS hay làm hỏng build
   boot.supportedFilesystems.zfs = lib.mkForce false;

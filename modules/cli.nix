@@ -10,6 +10,21 @@
         btop
       ];
       programs = {
+        git = {
+          enable = true;
+          settings = {
+            user = {
+              name = "Caeluna";
+              email = "224173892+Caeluna@users.noreply.github.com";
+            };
+            init.defaultBranch = "main";
+            push.autoSetupRemote = true;
+            pull.rebase = false;
+            fetch.prune = true;
+            merge.conflictstyle = "zdiff3";
+            core.editor = "nvim";
+          };
+        };
         fish = {
           enable = true;
           shellAliases = {
@@ -19,10 +34,6 @@
           interactiveShellInit = "set fish_greeting";
         };
         foot.enable = true;
-        ghostty = {
-          enable = true;
-          enableFishIntegration = true;
-        };
         eza = {
           enable = true;
           enableFishIntegration = true;
@@ -50,10 +61,8 @@
         };
         starship = {
           enable = true;
-          enableBashIntegration = true;
           enableFishIntegration = true;
         };
-
         yazi = {
           enable = true;
           plugins = {
