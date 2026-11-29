@@ -1,16 +1,23 @@
 { config, ... }: {
-  flake.modules.nixos.core = { ... }: {
+  # Phần dùng chung cho mọi máy, không phụ thuộc bootloader hay layout ổ đĩa
+  flake.modules.nixos.common = { ... }: {
     imports = with config.flake.modules.nixos; [
       nix
-      boot
       networking
       zram
       foreign-binaries
       user
-      btrfs
       openssh
       cli
       dotfiles
+    ];
+  };
+
+  flake.modules.nixos.core = { ... }: {
+    imports = with config.flake.modules.nixos; [
+      common
+      boot
+      btrfs
     ];
   };
 
