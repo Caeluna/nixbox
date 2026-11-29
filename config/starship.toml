@@ -1,0 +1,35 @@
+add_newline = true
+format = "[](fg:#678FE4)[   ](fg:#080B16 bg:#678FE4)[](fg:#678FE4 bg:#00afff)$hostname[](fg:#00afff bg:#1B2437)$directory$git_branch$git_status$nix_shell$cmd_duration$line_break[╰─](fg:#678FE4) $character"
+
+[character]
+error_symbol = "[❯](bold #FD4663)[❯](bold #FD4663)"
+success_symbol = "[❯](bold #678FE4)[❯](bold #AB66CC)"
+
+[cmd_duration]
+format = "[](fg:#141B29)[ 󱫐 $duration ]($style)[](fg:#141B29) "
+min_time = 2000
+style = "fg:#AFB1B6 bg:#141B29"
+
+[directory]
+format = "[ $path ]($style)[](fg:#1B2437) "
+style = "fg:#E8EDFF bg:#1B2437 bold"
+truncate_to_repo = false
+truncation_length = 3
+truncation_symbol = "…/"
+
+[git_branch]
+format = "[](fg:#715CD6)[ 󰘬 $branch ]($style)"
+style = "fg:#EEF4FF bg:#715CD6 bold"
+
+[git_status]
+format = "[$all_status$ahead_behind ]($style)[](fg:#715CD6) "
+style = "fg:#EEF4FF bg:#715CD6"
+
+[nix_shell]
+format = "[](fg:#AB66CC)[ 󱄅 nix ]($style)[](fg:#AB66CC) "
+style = "fg:#181B24 bg:#AB66CC bold"
+
+[hostname]
+ssh_only = false
+style = "fg:#080B16 bg:#00afff"
+format = "[ $hostname ]($style)"
