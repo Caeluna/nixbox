@@ -25,6 +25,7 @@
     hardware.bluetooth = {
       enable = true;
       powerOnBoot = true;
+      settings.General.ControllerMode = "dual";
     };
     # Firmware for Wifi/Bluetooth and GPU
     hardware.enableRedistributableFirmware = true;
@@ -44,7 +45,6 @@
     };
   };
   flake.modules.nixos.audio = { ... }: {
-    hardware.bluetooth.settings.General.ControllerMode = "bredr";
     services.pipewire = {
       enable = true;
       alsa.enable = true;
