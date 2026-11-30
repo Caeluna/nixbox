@@ -5,7 +5,7 @@ in
 {
   imports = [
     ./hardware-configuration.nix
-    modules.nixos.base
+    modules.nixos.workstation
     modules.nixos.amd-graphics
     modules.nixos.gaming
     modules.nixos.ollama

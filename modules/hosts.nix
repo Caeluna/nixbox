@@ -1,4 +1,9 @@
-{ inputs, username, ... }:
+{
+  config,
+  inputs,
+  username,
+  ...
+}:
 let
   inherit (inputs.nixpkgs) lib;
 
@@ -16,4 +21,31 @@ in
       modules = [ (hostsDir + "/${name}/configuration.nix") ];
     }
   );
+  flake.modules.nixos.workstation = { pkgs, ... }: {
+    imports = with config.flake.modules.nixos; [
+      base
+      btrfs
+      systemd-boot
+      bluetooth
+      audio
+      u-n-g-s
+      appimage
+      cli
+      dev
+      dotfiles
+      defaultapps
+      admin
+      removable-storage
+      virtualization
+      flatpak
+      winapps
+      sops
+      office
+      printing
+      fcitx5
+      fonts
+      syncthing
+    ];
+    boot.kernelPackages = pkgs.linuxPackages_latest;
+  };
 }

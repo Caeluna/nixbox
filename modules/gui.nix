@@ -1,6 +1,6 @@
 { inputs, username, ... }:
 {
-  flake.modules.nixos.umbrielnoctalia = { pkgs, ... }: {
+  flake.modules.nixos.u-n-g-s = { pkgs, ... }: {
     imports = [
       inputs.umbriel.nixosModules.default
       inputs.noctalia.nixosModules.default
@@ -72,34 +72,6 @@
           "application/pdf" = "org.pwmt.zathura.desktop";
         };
       };
-    };
-  };
-
-  flake.modules.nixos.fonts = { pkgs, ... }: {
-    fonts = {
-      enableDefaultPackages = true;
-      fontDir.enable = true;
-      fontconfig = {
-        enable = true;
-      };
-      packages = with pkgs; [
-        corefonts
-        vista-fonts
-        liberation_ttf
-        carlito
-        caladea
-        cascadia-code
-        jetbrains-mono
-        fira-code
-        hack-font
-        nerd-fonts.jetbrains-mono
-        inter
-        roboto
-        noto-fonts
-        noto-fonts-cjk-sans
-        noto-fonts-color-emoji
-        font-awesome
-      ];
     };
   };
 

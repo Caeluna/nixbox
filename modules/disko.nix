@@ -1,6 +1,5 @@
 { inputs, ... }:
 {
-  # Layout GPT + ESP + btrfs. Host phải tự đặt disko.devices.disk.main.device
   flake.modules.nixos.disko-btrfs = {
     imports = [ inputs.disko.nixosModules.disko ];
 
@@ -25,16 +24,54 @@
               type = "btrfs";
               extraArgs = [ "-f" ];
               subvolumes = {
-                "@".mountpoint = "/";
-                "@home".mountpoint = "/home";
-                "@nix".mountpoint = "/nix";
-                "@swap".mountpoint = "/swap";
-                "@vms".mountpoint = "/var/lib/libvirt/images";
+                "@" = {
+                  mountpoint = "/";
+                  mountOptions = [
+                    "compress=zstd"
+                    "noatime"
+                  ];
+                };
+                "@home" = {
+                  mountpoint = "/home";
+                  mountOptions = [
+                    "compress=zstd"
+                    "noatime"
+                  ];
+                };
+                "@nix" = {
+                  mountpoint = "/nix";
+                  mountOptions = [
+                    "compress=zstd"
+                    "noatime"
+                  ];
+                };
+                "@swap" = {
+                  mountpoint = "/swap";
+                  mountOptions = [ "noatime" ];
+                };
+                "@vms" = {
+                  mountpoint = "/var/lib/libvirt/images";
+                  mountOptions = [ "noatime" ];
+                };
+                "@snapshots" = {
+                  mountpoint = "/.snapshots";
+                  mountOptions = [
+                    "compress=zstd"
+                    "noatime"
+                  ];
+                };
               };
             };
           };
         };
       };
     };
+
+    swapDevices = [
+      {
+        device = "/swap/swapfile";
+        size = 8 * 1024;
+      }
+    ];
   };
 }

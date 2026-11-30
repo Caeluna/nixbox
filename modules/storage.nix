@@ -11,12 +11,6 @@
         "noatime"
       ];
     });
-    swapDevices = [
-      {
-        device = "/swap/swapfile";
-        size = 8 * 1024;
-      }
-    ];
   };
 
   # External drives: filesystems, mounting daemons and the user-level automounter

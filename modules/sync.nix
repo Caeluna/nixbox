@@ -29,7 +29,7 @@
       ];
     };
 
-    home-manager.users.neo.services.syncthing = {
+    home-manager.users.${username}.services.syncthing = {
       enable = true;
       overrideDevices = true; # thiết bị thêm tay trên GUI sẽ bị xoá
       overrideFolders = true; # thư mục thêm tay trên GUI sẽ bị xoá

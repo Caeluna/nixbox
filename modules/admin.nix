@@ -6,7 +6,6 @@
       usbutils
       tio
       nmap
-      zenmap
     ];
     # Allow insecure pkgs
     nixpkgs.config.permittedInsecurePackages = [
@@ -49,12 +48,6 @@
   };
   # Virtual machines
   flake.modules.nixos.virtualization = { pkgs, ... }: {
-    # btrfs subvolume @vms for VM images
-    fileSystems."/var/lib/libvirt/images".options = [
-      "compress=zstd"
-      "noatime"
-    ];
-    # Set C flag for VM images
     systemd.tmpfiles.rules = [ "h /var/lib/libvirt/images - - - - =C" ];
     programs.virt-manager.enable = true;
     virtualisation.libvirtd = {

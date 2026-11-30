@@ -5,7 +5,7 @@ in
 {
   imports = [
     ./hardware-configuration.nix
-    modules.nixos.base
+    modules.nixos.workstation
     modules.nixos.intel-graphics
   ];
 

@@ -1,36 +1,18 @@
-{ username, ... }:
+{ config, username, ... }:
 {
-  flake.modules.nixos.nix = { ... }: {
+  flake.modules.nixos.base = { pkgs, lib, ... }: {
+    imports = [ config.flake.modules.nixos.user ];
     nix.settings.experimental-features = [
       "nix-command"
       "flakes"
     ];
-  };
-  flake.modules.nixos.boot = { pkgs, ... }: {
-    boot.loader = {
-      systemd-boot.enable = true;
-      efi.canTouchEfiVariables = true;
-    };
-    # latest kernel
-    boot.kernelPackages = pkgs.linuxPackages_latest;
-  };
-  flake.modules.nixos.networking = { ... }: {
+    time.timeZone = "Asia/Ho_Chi_Minh";
+    i18n.defaultLocale = "en_US.UTF-8";
     networking = {
       networkmanager.enable = true;
       firewall.enable = true;
     };
     users.users.${username}.extraGroups = [ "networkmanager" ];
-  };
-  flake.modules.nixos.bluetooth = { ... }: {
-    hardware.bluetooth = {
-      enable = true;
-      powerOnBoot = true;
-      settings.General.ControllerMode = "dual";
-    };
-    # Firmware for Wifi/Bluetooth and GPU
-    hardware.enableRedistributableFirmware = true;
-  };
-  flake.modules.nixos.zram = { lib, ... }: {
     zramSwap = {
       enable = lib.mkDefault true;
       algorithm = lib.mkDefault "zstd";
@@ -43,6 +25,29 @@
       "vm.watermark_boost_factor" = lib.mkDefault 0;
       "vm.watermark_scale_factor" = lib.mkDefault 125;
     };
+    nixpkgs.config.allowUnfree = true;
+    programs.nix-ld = {
+      enable = true;
+      libraries = with pkgs; [
+        stdenv.cc.cc
+        zlib
+        openssl
+      ];
+    };
+    hardware.enableRedistributableFirmware = true;
+  };
+  flake.modules.nixos.systemd-boot = { ... }: {
+    boot.loader = {
+      systemd-boot.enable = true;
+      efi.canTouchEfiVariables = true;
+    };
+  };
+  flake.modules.nixos.bluetooth = { ... }: {
+    hardware.bluetooth = {
+      enable = true;
+      powerOnBoot = true;
+      settings.General.ControllerMode = "dual";
+    };
   };
   flake.modules.nixos.audio = { ... }: {
     services.pipewire = {
@@ -53,39 +58,11 @@
     };
     security.rtkit.enable = true;
   };
-  flake.modules.nixos.fcitx5 = { pkgs, ... }: {
-    i18n = {
-      defaultLocale = "en_US.UTF-8";
-      inputMethod = {
-        enable = true;
-        type = "fcitx5";
-        fcitx5 = {
-          waylandFrontend = true;
-          addons = with pkgs; [ fcitx5-bamboo ];
-        };
-      };
-    };
-  };
-  flake.modules.nixos.foreign-binaries = { pkgs, ... }: {
-    nixpkgs.config.allowUnfree = true;
+  flake.modules.nixos.appimage = { ... }: {
     programs.appimage = {
       enable = true;
       binfmt = true;
     };
-    programs.nix-ld = {
-      enable = true;
-      libraries = with pkgs; [
-        stdenv.cc.cc
-        zlib
-        openssl
-      ];
-    };
-  };
-  flake.modules.nixos.printing = { ... }: {
-    services.printing.enable = true;
-  };
-  flake.modules.nixos.locale = { ... }: {
-    time.timeZone = "Asia/Ho_Chi_Minh";
   };
   flake.modules.nixos.intel-graphics = { pkgs, ... }: {
     hardware.graphics.enable = true;

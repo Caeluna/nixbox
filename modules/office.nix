@@ -24,4 +24,47 @@
       };
     };
   };
+  flake.modules.nixos.fcitx5 = { pkgs, ... }: {
+    i18n = {
+      inputMethod = {
+        enable = true;
+        type = "fcitx5";
+        fcitx5 = {
+          waylandFrontend = true;
+          addons = with pkgs; [ fcitx5-bamboo ];
+        };
+      };
+    };
+  };
+  flake.modules.nixos.printing = { ... }: {
+    services.printing.enable = true;
+  };
+  flake.modules.nixos.fonts = { pkgs, ... }: {
+    fonts = {
+      enableDefaultPackages = true;
+      fontDir.enable = true;
+      fontconfig = {
+        enable = true;
+      };
+      packages = with pkgs; [
+        corefonts
+        vista-fonts
+        liberation_ttf
+        carlito
+        caladea
+        cascadia-code
+        jetbrains-mono
+        fira-code
+        hack-font
+        nerd-fonts.jetbrains-mono
+        inter
+        roboto
+        noto-fonts
+        noto-fonts-cjk-sans
+        noto-fonts-color-emoji
+        font-awesome
+      ];
+    };
+  };
+
 }
