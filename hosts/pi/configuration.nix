@@ -12,6 +12,7 @@ in
   imports = [
     (modulesPath + "/installer/sd-card/sd-image-aarch64.nix")
     modules.nixos.common
+    modules.nixos.openssh
   ];
 
   nixpkgs.hostPlatform = "aarch64-linux";

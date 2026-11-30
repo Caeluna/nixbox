@@ -6,7 +6,6 @@
       zram
       foreign-binaries
       user
-      openssh
       cli
       dotfiles
     ];

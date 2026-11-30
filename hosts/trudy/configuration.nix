@@ -12,6 +12,7 @@ in
     (modulesPath + "/profiles/qemu-guest.nix") # driver virtio cho initrd
     ./hardware-configuration.nix
     modules.nixos.core
+    modules.nixos.openssh
     modules.nixos.disko-btrfs
   ];
 
