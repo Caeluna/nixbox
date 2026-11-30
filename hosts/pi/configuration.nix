@@ -13,6 +13,7 @@ in
     (modulesPath + "/installer/sd-card/sd-image-aarch64.nix")
     modules.nixos.common
     modules.nixos.openssh
+    modules.nixos.rustdesk-server
   ];
 
   nixpkgs.hostPlatform = "aarch64-linux";
