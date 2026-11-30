@@ -25,7 +25,7 @@ title_bar = "on"
 # Applications
 "Mod+Return" = { action = "spawn foot", repeat = false }
 "Mod" = "spawn noctalia msg panel-toggle launcher"
-
+"Mod+B" = "spawn zen-beta"
 # Window management
 "Mod+Q" = { action = "window-close", repeat = false }
 "Mod+Escape" = "session-quit"
