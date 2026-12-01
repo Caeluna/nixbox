@@ -70,8 +70,21 @@
       };
     };
   };
-
   flake.modules.nixos.dropbox = _: {
+    networking.firewall = {
+      allowedTCPPorts = [ 17500 ];
+      allowedUDPPorts = [ 17500 ];
+    };
+    home-manager.users.${username} = { config, pkgs, ... }: {
+      services.dropbox = {
+        enable = true;
+        path = "${config.home.homeDirectory}/Dropbox";
+      };
+      home.packages = [ pkgs.dropbox-cli ];
+    };
+  };
+
+  flake.modules.nixos.dropbox_clean = _: {
     networking.firewall = {
       allowedTCPPorts = [ 17500 ];
       allowedUDPPorts = [ 17500 ];
