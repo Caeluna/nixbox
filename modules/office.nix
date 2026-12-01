@@ -12,7 +12,6 @@
               --add-flags "--system-title-bar"
           '';
         }))
-        dropbox
         inkscape
         gimp
         zathura

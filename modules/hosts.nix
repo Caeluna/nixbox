@@ -44,6 +44,7 @@ in
       fcitx5
       fonts
       syncthing
+      dropbox
     ];
     boot.kernelPackages = pkgs.linuxPackages_latest;
   };
