@@ -50,7 +50,7 @@
                   mountOptions = [ "noatime" ];
                 };
                 "@vms" = {
-                  mountpoint = "/var/lib/libvirt/images";
+                  mountpoint = "/var/lib/libvirt";
                   mountOptions = [ "noatime" ];
                 };
                 "@snapshots" = {

@@ -24,7 +24,6 @@ in
   flake.modules.nixos.workstation = { pkgs, ... }: {
     imports = with config.flake.modules.nixos; [
       base
-      btrfs
       systemd-boot
       bluetooth
       audio

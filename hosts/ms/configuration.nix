@@ -6,6 +6,7 @@ in
   imports = [
     ./hardware-configuration.nix
     modules.nixos.workstation
+    modules.nixos.btrfs
     modules.nixos.intel-graphics
   ];
 

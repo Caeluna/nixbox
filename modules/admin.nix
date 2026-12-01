@@ -48,7 +48,10 @@
   };
   # Virtual machines
   flake.modules.nixos.virtualization = { pkgs, ... }: {
-    systemd.tmpfiles.rules = [ "h /var/lib/libvirt/images - - - - =C" ];
+    systemd.tmpfiles.rules = [
+      "d /var/lib/libvirt/images 0711 root root -"
+      "h /var/lib/libvirt/images - - - - =C"
+    ];
     programs.virt-manager.enable = true;
     virtualisation.libvirtd = {
       enable = true;
