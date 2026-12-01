@@ -1,18 +1,6 @@
 { username, ... }:
 
 {
-
-  # Filesystem tuning for the btrfs layout shared by the hosts
-  flake.modules.nixos.btrfs = { lib, ... }: {
-    # Add compress and noatime for hardware-configuration
-    fileSystems = lib.genAttrs [ "/" "/home" "/nix" "/swap" ] (_: {
-      options = [
-        "compress=zstd"
-        "noatime"
-      ];
-    });
-  };
-
   # External drives: filesystems, mounting daemons and the user-level automounter
   flake.modules.nixos.removable-storage = { pkgs, ... }: {
     boot.supportedFilesystems = [
