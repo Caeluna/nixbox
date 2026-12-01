@@ -13,8 +13,7 @@ in
     modules.nixos.filen-sync
   ];
   networking.hostName = "ws";
-  # Ổ sẽ bị XOÁ khi chạy disko: thay bằng đường dẫn thật trong /dev/disk/by-id/
-  disko.devices.disk.main.device = "/dev/disk/by-id/nvme-CHANGE_ME";
+  disko.devices.disk.main.device = "/dev/disk/by-id/nvme-WDC_PC_SN730_SDBQNTY-512G-1001_2134BN451902";
   boot.binfmt.emulatedSystems = [ "aarch64-linux" ]; # build image cho pi4
   system.stateVersion = "26.05";
   home-manager.users.${username} = {
