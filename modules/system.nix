@@ -10,6 +10,7 @@
     i18n.defaultLocale = "en_US.UTF-8";
     networking = {
       networkmanager.enable = true;
+      networkmanager.wifi.backend = "iwd";
       firewall.enable = true;
     };
     users.users.${username}.extraGroups = [ "networkmanager" ];
