@@ -75,46 +75,12 @@
       allowedTCPPorts = [ 17500 ];
       allowedUDPPorts = [ 17500 ];
     };
-    home-manager.users.${username} = { config, pkgs, ... }: {
+    home-manager.users.${username} = { config, lib, ... }: {
       services.dropbox = {
         enable = true;
         path = "${config.home.homeDirectory}/Dropbox";
       };
-      home.packages = [
-        (pkgs.writeShellScriptBin "dropbox" ''
-          HOME="${config.home.homeDirectory}/.dropbox-hm" exec ${pkgs.dropbox-cli}/bin/dropbox "$@"
-        '')
-      ];
+      systemd.user.services.dropbox.Service.Environment = lib.mkAfter [ "DISPLAY=:0" ];
     };
-  };
-
-  flake.modules.nixos.dropbox_clean = _: {
-    networking.firewall = {
-      allowedTCPPorts = [ 17500 ];
-      allowedUDPPorts = [ 17500 ];
-    };
-
-    home-manager.users.${username} =
-      { config, pkgs, ... }:
-      let
-        dropboxHome = "${config.xdg.dataHome}/dropbox";
-      in
-      {
-        services.dropbox = {
-          enable = true;
-          path = "${config.home.homeDirectory}/Dropbox";
-        };
-
-        systemd.user.services.dropbox.Service = {
-          Environment = [ "HOME=${dropboxHome}" ];
-          ExecStartPre = "${pkgs.coreutils}/bin/mkdir -p ${dropboxHome}";
-        };
-        #dropbox-cli
-        home.packages = [
-          (pkgs.writeShellScriptBin "dropbox" ''
-            HOME="${dropboxHome}" exec ${pkgs.dropbox-cli}/bin/dropbox "$@"
-          '')
-        ];
-      };
   };
 }
