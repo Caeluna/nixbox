@@ -80,7 +80,11 @@
         enable = true;
         path = "${config.home.homeDirectory}/Dropbox";
       };
-      home.packages = [ pkgs.dropbox-cli ];
+      home.packages = [
+        (pkgs.writeShellScriptBin "dropbox" ''
+          HOME="${config.home.homeDirectory}/.dropbox-hm" exec ${pkgs.dropbox-cli}/bin/dropbox "$@"
+        '')
+      ];
     };
   };
 
