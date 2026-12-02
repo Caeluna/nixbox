@@ -88,6 +88,7 @@
         Service.Environment = lib.mkAfter [ "DISPLAY=:0" ];
         Install.WantedBy = lib.mkForce [ "graphical-session.target" ];
       };
+      home.shellAliases.dropbox = "env HOME=$HOME/.dropbox-hm dropbox";
     };
   };
 }
