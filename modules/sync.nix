@@ -80,7 +80,14 @@
         enable = true;
         path = "${config.home.homeDirectory}/Dropbox";
       };
-      systemd.user.services.dropbox.Service.Environment = lib.mkAfter [ "DISPLAY=:0" ];
+      systemd.user.services.dropbox = {
+        Unit = {
+          After = [ "graphical-session.target" ];
+          PartOf = [ "graphical-session.target" ];
+        };
+        Service.Environment = lib.mkAfter [ "DISPLAY=:0" ];
+        Install.WantedBy = lib.mkForce [ "graphical-session.target" ];
+      };
     };
   };
 }
