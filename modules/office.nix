@@ -12,6 +12,7 @@
               --add-flags "--system-title-bar"
           '';
         }))
+        wpsoffice
         inkscape
         gimp
         zathura
