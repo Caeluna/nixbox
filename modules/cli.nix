@@ -1,8 +1,16 @@
 { username, ... }:
 
 {
+  flake.modules.nixos.cli-server = { pkgs, ... }: {
+    environment.systemPackages = with pkgs; [
+      tmux
+      foot.terminfo
+    ];
+  };
+
   flake.modules.nixos.cli = { pkgs, ... }: {
     programs.fish.enable = true;
+    users.users.${username}.shell = pkgs.fish;
     home-manager.users.${username} = {
       home.packages = with pkgs; [
         unar

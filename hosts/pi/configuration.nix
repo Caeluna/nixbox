@@ -12,6 +12,7 @@ in
   imports = [
     (modulesPath + "/installer/sd-card/sd-image-aarch64.nix")
     modules.nixos.base
+    modules.nixos.cli-server
     modules.nixos.openssh
     modules.nixos.rustdesk-server
   ];

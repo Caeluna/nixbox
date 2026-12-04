@@ -14,6 +14,7 @@ in
     modules.nixos.disko-btrfs
     modules.nixos.systemd-boot
     modules.nixos.base
+    modules.nixos.cli-server
     modules.nixos.openssh
 
   ];
