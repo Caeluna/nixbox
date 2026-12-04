@@ -27,7 +27,7 @@ in
       systemd-boot
       bluetooth
       audio
-      u-n-g-s
+      desktop-un
       appimage
       cli
       dev

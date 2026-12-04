@@ -9,9 +9,9 @@ gap = 2
 [input.keyboard]
 layout = "us"
 
-[[window_rule]]
-match.app_id = "^(com\\.mitchellh\\.ghostty|foot|kitty|alacritty)$"
-default_scrolling_extent = 0.3333333
+#[[window_rule]]
+#match.app_id = "^(com\\.mitchellh\\.ghostty|foot|kitty|alacritty)$"
+#default_scrolling_extent = 0.3333333
 
 [appearance.title_bar]
 mode = "off"

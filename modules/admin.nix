@@ -46,35 +46,6 @@
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEOl7GqzGeKTTeydYgmJu7kEYAL4s+SPWfVuxGfdID83 neo@ms"
     ];
   };
-  # Virtual machines
-  flake.modules.nixos.virtualization = { pkgs, ... }: {
-    systemd.tmpfiles.rules = [
-      "d /var/lib/libvirt/images 0711 root root -"
-      "h /var/lib/libvirt/images - - - - =C"
-    ];
-    programs.virt-manager.enable = true;
-    virtualisation.libvirtd = {
-      enable = true;
-      onBoot = "ignore";
-      onShutdown = "shutdown";
-      shutdownTimeout = 10;
-      qemu = {
-        package = pkgs.qemu_kvm;
-        runAsRoot = true;
-        swtpm.enable = true;
-        vhostUserPackages = with pkgs; [
-          virtiofsd
-        ];
-      };
-    };
-    # USB passthrough via SPICE
-    virtualisation.spiceUSBRedirection.enable = true;
-    users.users.${username}.extraGroups = [
-      "libvirtd"
-      "kvm"
-    ];
-  };
-
   flake.modules.nixos.sops = { config, ... }: {
     imports = [ inputs.sops-nix.nixosModules.sops ];
 

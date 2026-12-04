@@ -11,9 +11,11 @@ in
   imports = [
     (modulesPath + "/profiles/qemu-guest.nix") # driver virtio cho initrd
     ./hardware-configuration.nix
+    modules.nixos.disko-btrfs
+    modules.nixos.systemd-boot
     modules.nixos.base
     modules.nixos.openssh
-    modules.nixos.disko-btrfs
+
   ];
 
   networking.hostName = "trudy";
