@@ -1,8 +1,8 @@
 # umbriel settings
 
 [general]
-autostart = ["noctalia", "foot"]
-
+autostart = ["noctalia"]
+show_cheatsheet = false
 [layout]
 gap = 2
 
