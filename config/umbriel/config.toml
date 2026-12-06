@@ -9,6 +9,10 @@ gap = 2
 [input.keyboard]
 layout = "us"
 
+[hot_corners.top_left]
+enabled = true
+delay_ms = 200
+action = "overview-toggle"
 #[[window_rule]]
 #match.app_id = "^(com\\.mitchellh\\.ghostty|foot|kitty|alacritty)$"
 #default_scrolling_extent = 0.3333333
@@ -63,13 +67,17 @@ title_bar = "on"
 # screenshot
 "Mod+Ctrl+S" = "spawn noctalia msg screenshot-region"
 "Print" = "spawn noctalia msg screenshot-fullscreen"
+
+
 # Layout
 "Mod+F" = { action = "window-toggle-fullscreen", repeat = false }
 "Mod+R" = "window-cycle-primary-extent"
 "Mod+Comma" = "window-consume-left"
 "Mod+Period" = "window-consume-right"
-"Mod+grave" = { action = '''spawn if [ "$(noctalia msg config-get dock.enabled)" = true ]; then umbriel msg workspace-set-layout scrolling; noctalia msg config-set dock.enabled false; else umbriel msg workspace-set-layout stacking; noctalia msg config-set dock.enabled true; fi''', repeat = false }
-# Workspaces
+"Mod+grave" = "overview-toggle"
+
+
+#Workspaces
 "Mod+1" = "workspace-switch 1"
 "Mod+2" = "workspace-switch 2"
 "Mod+3" = "workspace-switch 3"
