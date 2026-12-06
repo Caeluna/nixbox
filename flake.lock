@@ -265,6 +265,7 @@
         "treefmt-nix": "treefmt-nix",
         "umbriel": "umbriel",
         "winapps": "winapps",
+        "zalo-for-linux": "zalo-for-linux",
         "zen-browser": "zen-browser"
       }
     },
@@ -384,6 +385,26 @@
       "original": {
         "owner": "noctalia-dev",
         "repo": "xdg-desktop-portal-umbriel",
+        "type": "github"
+      }
+    },
+    "zalo-for-linux": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796360786,
+        "narHash": "sha256-5MBggmnpEUtYy+z/JBgLVly2RsjlASRWwds1q6UKMKg=",
+        "owner": "VN-Linux-Family",
+        "repo": "zalo-for-linux",
+        "rev": "a2fb7380f198ac180219f69e26c2bd103c0b2aa3",
+        "type": "github"
+      },
+      "original": {
+        "owner": "VN-Linux-Family",
+        "repo": "zalo-for-linux",
         "type": "github"
       }
     },

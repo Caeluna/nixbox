@@ -25,14 +25,12 @@
 
     noctalia = {
       url = "github:noctalia-dev/noctalia/cachix";
-      #inputs.nixpkgs.follows = "nixpkgs";
     };
 
     umbriel.url = "github:noctalia-dev/umbriel/cachix";
 
     luciole = {
       url = "github:noctalia-dev/luciole/cachix";
-      #inputs.nixpkgs.follows = "nixpkgs";
     };
 
     sops-nix = {
@@ -50,6 +48,10 @@
     };
     helium-browser = {
       url = "github:oxcl/nix-flake-helium-browser";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    zalo-for-linux = {
+      url = "github:VN-Linux-Family/zalo-for-linux";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     winapps = {

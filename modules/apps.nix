@@ -5,6 +5,7 @@
       imports = [
         inputs.zen-browser.homeModules.default
         inputs.helium-browser.homeModules.default
+        inputs.zalo-for-linux.homeModules.default
       ];
       home.packages = with pkgs; [
         (onlyoffice-desktopeditors.overrideAttrs (oldAttrs: {
@@ -22,6 +23,7 @@
       programs = {
         helium.enable = true;
         zen-browser.enable = true;
+        zalo.enable = true;
       };
     };
   };
