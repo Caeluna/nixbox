@@ -94,6 +94,9 @@ git commit -m "trudy: add hardware configuration"
 > [!CAUTION]
 > This erases the entire target disk, including any other operating system on it.
 
+> [!TIP]
+> [`scripts/install.sh`](../scripts/install.sh) automates this procedure and the reinstall in [C](#c-reinstall-and-keep-data) for `ws`, `ms` and other disko hosts. Run it as root from the NixOS installer: it asks for the host, disk, mode, user and SSH key, and checks each step before the disk is touched. `--dry-run` runs the checks and stops before any change. It never commits or pushes. The manual steps below remain the reference.
+
 ### 1. Boot and clone
 
 Boot the NixOS installer in UEFI mode, connect to the network and open a root shell (`sudo -i`). Then clone the repository, switching branches if needed:
