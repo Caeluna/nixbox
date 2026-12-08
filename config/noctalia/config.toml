@@ -37,7 +37,7 @@ transition_on_startup = true
 
     [wallpaper.automation]
     enabled = true
-    interval_seconds = 300
+    interval_seconds = 3600
     order = "random"
     recursive = true
 
@@ -182,3 +182,7 @@ behavior_order = [ "lock", "screen-off", "lock-and-suspend" ]
     enabled = true
     timeout = 900.0
 
+
+[theme.templates]
+enable_builtin_templates = true
+builtin_ids = [ "btop", "umbriel" ]

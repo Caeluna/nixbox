@@ -4,7 +4,7 @@
 autostart = ["noctalia"]
 show_cheatsheet = false
 [layout]
-gap = 2
+gap = 3
 
 [input.keyboard]
 layout = "us"
@@ -13,25 +13,26 @@ layout = "us"
 enabled = true
 delay_ms = 200
 action = "overview-toggle"
-#[[window_rule]]
-#match.app_id = "^(com\\.mitchellh\\.ghostty|foot|kitty|alacritty)$"
-#default_scrolling_extent = 0.3333333
-
-[appearance.title_bar]
-mode = "off"
 
 [[window_rule]]
-match.layout = "stacking"
-title_bar = "on"
+blur = true
+
+[input.focus]
+follows_mouse = "sloppy"
+follows_mouse_max_scroll = 0.0
+
+[input.cursor]
+hide_when_typing = true
 
 [keybinds]
-
 # Applications
 "Mod+Return" = { action = "spawn foot", repeat = false }
 "Mod" = "spawn noctalia msg panel-toggle launcher"
 "Mod+B" = "spawn zen-beta"
+"Mod+E" = "spawn foot -e yazi"
 # Window management
 "Mod+Q" = { action = "window-close", repeat = false }
+"Alt+F4" = { action = "window-close", repeat = false }
 "Mod+Escape" = "session-quit"
 
 # Focus
@@ -40,17 +41,10 @@ title_bar = "on"
 "Mod+Up" = "window-focus-up"
 "Mod+Right" = "window-focus-right"
 
-"Mod+H" = "window-focus-left"
-"Mod+J" = "window-focus-down"
-"Mod+K" = "window-focus-up"
-"Mod+L" = "window-focus-right"
-"Mod+F1" = "window-focus-next"
-
 "Mod+a" = "window-focus-left"
 "Mod+s" = "window-focus-down"
 "Mod+w" = "window-focus-up"
 "Mod+d" = "window-focus-right"
-
 
 # Move windows
 "Mod+Shift+Left" = "column-move-left"
@@ -63,10 +57,24 @@ title_bar = "on"
 "Mod+Shift+w" = "window-move-up"
 "Mod+Shift+s" = "window-move-down"
 
+# Mouse
+"Mod+MouseBack" = "window-focus-previous"
+"Mod+MouseForward" = "window-focus-next"
+"Mod+WheelDown" = "window-focus-right"
+"Mod+WheelUp" = "window-focus-left"
+"Mod+WheelRight" = "window-focus-right"
+"Mod+WheelLeft" = "window-focus-left"
+"Mod+Shift+WheelDown" = "column-move-right"
+"Mod+Shift+WheelUp" = "column-move-left"
+"Mod+Ctrl+WheelDown" = { action = "workspace-next", cooldown_ms = 150 }
+"Mod+Ctrl+WheelUp" = { action = "workspace-previous", cooldown_ms = 150 }
+"Mod+Ctrl+Shift+WheelDown" = { action = "column-move-to-workspace-next", cooldown_ms = 150 }
+"Mod+Ctrl+Shift+WheelUp" = { action = "column-move-to-workspace-previous", cooldown_ms = 150 }
 
 # screenshot
-"Mod+Ctrl+S" = "spawn noctalia msg screenshot-region"
-"Print" = "spawn noctalia msg screenshot-fullscreen"
+"Print" = "spawn noctalia msg screenshot-region"
+"Ctrl+Print" = "spawn noctalia msg screenshot-fullscreen"
+"Alt+Print" = "spawn noctalia msg screenshot-window"
 
 
 # Layout
@@ -78,12 +86,29 @@ title_bar = "on"
 
 
 #Workspaces
+"Mod+Shift+Page_Down" = "column-move-to-workspace-next"
+"Mod+Shift+Page_Up" = "column-move-to-workspace-previous"
+"Mod+Page_Down" = "workspace-next"
+"Mod+Page_Up" = "workspace-previous"
 "Mod+1" = "workspace-switch 1"
 "Mod+2" = "workspace-switch 2"
 "Mod+3" = "workspace-switch 3"
 "Mod+4" = "workspace-switch 4"
 "Mod+5" = "workspace-switch 5"
 "Mod+6" = "workspace-switch 6"
-"Mod+7" = "workspace-switch 7"
-"Mod+8" = "workspace-switch 8"
-"Mod+9" = "workspace-switch 9"
+"Mod+Shift+1" = "column-move-to-workspace 1"
+"Mod+Shift+2" = "column-move-to-workspace 2"
+"Mod+Shift+3" = "column-move-to-workspace 3"
+"Mod+Shift+4" = "column-move-to-workspace 4"
+"Mod+Shift+5" = "column-move-to-workspace 5"
+
+# Hardware media & brightness keys synced with Noctalia OSD
+"XF86AudioRaiseVolume" = "spawn noctalia msg volume-up"
+"XF86AudioLowerVolume" = "spawn noctalia msg volume-down"
+"XF86AudioMute" = "spawn noctalia msg volume-mute"
+"XF86MonBrightnessUp" = "spawn noctalia msg brightness-up"
+"XF86MonBrightnessDown" = "spawn noctalia msg brightness-down"
+# DYNAMIC THEME INCLUDE (NOCTALIA WALLPAPER COLORSi)
+[include.optional]
+files = ["noctalia.toml"]
+
