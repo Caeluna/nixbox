@@ -16,6 +16,7 @@ in
     modules.nixos.base
     modules.nixos.cli-server
     modules.nixos.openssh
+    modules.nixos.opencloud
 
   ];
 
