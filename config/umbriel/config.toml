@@ -26,10 +26,10 @@ hide_when_typing = true
 
 [keybinds]
 # Applications
-"Mod+Return" = { action = "spawn foot", repeat = false }
+"Mod+Return" = { action = "spawn ghostty", repeat = false }
 "Mod" = "spawn noctalia msg panel-toggle launcher"
 "Mod+B" = "spawn zen-beta"
-"Mod+E" = "spawn foot -e yazi"
+"Mod+E" = "spawn ghostty -e yazi"
 # Window management
 "Mod+Q" = { action = "window-close", repeat = false }
 "Alt+F4" = { action = "window-close", repeat = false }
