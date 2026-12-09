@@ -186,3 +186,5 @@ behavior_order = [ "lock", "screen-off", "lock-and-suspend" ]
 [theme.templates]
 enable_builtin_templates = true
 builtin_ids = [ "btop", "umbriel", "luciole" ]
+enable_community_templates = true
+community_ids = [ "zen-browser", "zed", "neovim", "lazyvim", "inkscape", "gimp" ]
