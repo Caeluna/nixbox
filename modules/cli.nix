@@ -5,6 +5,7 @@
     environment.systemPackages = with pkgs; [
       tmux
       foot.terminfo
+      ghostty.terminfo
     ];
   };
 
