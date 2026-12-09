@@ -27,7 +27,7 @@ builtin = "Noctalia"
 community_palette = "ADW"
 mode = "dark"
 shell_mode = "dark"
-source = "wallpaper"
+source = "builtin"
 wallpaper_scheme = "m3-rainbow"
 
 [wallpaper]
@@ -153,7 +153,7 @@ width = 680
 # ==========================================
 [dock]
 background_opacity = 0.5
-enabled = true
+enabled = false
 icon_size = 40
 main_axis_padding = 10
 pinned = [ "foot", "zen-beta" ]
@@ -185,4 +185,4 @@ behavior_order = [ "lock", "screen-off", "lock-and-suspend" ]
 
 [theme.templates]
 enable_builtin_templates = true
-builtin_ids = [ "btop", "umbriel" ]
+builtin_ids = [ "btop", "umbriel", "luciole" ]
