@@ -1,0 +1,7 @@
+{
+  "bg": "{{colors.surface.default.hex}}",
+  "bg_dark": "{{colors.surface_container_low.default.hex}}",
+  "bg_line": "{{colors.surface_container_high.default.hex}}",
+  "bg_visual": "{{colors.primary_container.default.hex}}",
+  "border": "{{colors.outline_variant.default.hex}}"
+}

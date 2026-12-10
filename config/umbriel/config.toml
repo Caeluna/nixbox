@@ -365,7 +365,8 @@ hide_when_typing = true
 "Ctrl+Print" = "spawn noctalia msg screenshot-fullscreen"
 "Alt+Print" = "spawn noctalia msg screenshot-window"
 "Mod+Shift+s" = "spawn noctalia msg screenshot-region"
-
+# Shutdown 
+"Mod+X" = "spawn noctalia msg panel-toggle session"
 # ==============================================================================
 # Layout
 # New scrolling-layout windows start at half the output width. Without this

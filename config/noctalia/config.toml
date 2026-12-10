@@ -187,4 +187,8 @@ behavior_order = [ "lock", "screen-off", "lock-and-suspend" ]
 enable_builtin_templates = true
 builtin_ids = [ "btop", "umbriel", "luciole" ]
 enable_community_templates = true
-community_ids = [ "zen-browser", "zed", "neovim", "lazyvim", "inkscape", "gimp" ]
+community_ids = [ "zen-browser", "zed", "inkscape", "gimp" ]
+
+[theme.templates.user.palette]
+input_path  = "$XDG_CONFIG_HOME/noctalia/templates/palette.json"
+output_path = "$XDG_CACHE_HOME/noctalia/palette.json"
