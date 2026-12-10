@@ -40,6 +40,7 @@ in
       winapps
       sops
       office
+      multimedia
       printing
       fcitx5
       fonts

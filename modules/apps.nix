@@ -28,49 +28,62 @@
           setAsDefaultBrowser = true;
         };
         zalo.enable = true;
-        mpv = {
-          enable = true;
-          config = {
-            # Chất lượng hình
-            profile = "high-quality";
-            vo = "gpu-next";
-            gpu-api = "vulkan";
-            hwdec = "auto-safe";
-
-            # Chuyển động mượt, hết giật hình ở phim 24fps trên màn 60Hz
-            video-sync = "display-resample";
-            interpolation = true;
-            tscale = "oversample";
-
-            # Hành vi
-            save-position-on-quit = true;
-            keep-open = true;
-
-            # Phụ đề / âm thanh
-            sub-auto = "fuzzy";
-            slang = "vi,vie,en,eng";
-            alang = "vi,vie,en,eng";
-            sub-font-size = 42;
-            sub-border-size = 2.5;
-
-            # Giao diện: tắt OSC gốc để uosc thay thế
-            osc = false;
-            osd-bar = false;
-            border = false;
-
-            # Chụp màn hình
-            screenshot-format = "png";
-            screenshot-directory = "~/Pictures/mpv";
-          };
-
-          scripts = with pkgs.mpvScripts; [
-            uosc # thanh điều khiển hiện đại, chọn phụ đề/audio bằng chuột
-            thumbfast # ảnh thu nhỏ khi rê chuột trên thanh tua
-          ];
-        };
       };
     };
   };
+  flake.modules.nixos.multimedia = _: {
+    home-manager.users.${username} = { pkgs, ... }: {
+      home.packages = with pkgs; [
+        ffmpeg
+        yt-dlp
+        termusic
+        youtube-tui
+        spotatui
+      ];
+      programs.mpv = {
+        enable = true;
+        config = {
+          # Video quality & rendering
+          profile = "high-quality";
+          vo = "gpu-next";
+          gpu-api = "vulkan";
+          hwdec = "auto-safe";
+
+          # Smooth motion / frame interpolation
+          video-sync = "display-resample";
+          interpolation = true;
+          tscale = "oversample";
+
+          # Playback behavior
+          save-position-on-quit = true;
+          keep-open = true;
+
+          # Subtitles & audio tracks
+          sub-auto = "fuzzy";
+          slang = "vi,vie,en,eng";
+          alang = "vi,vie,en,eng";
+          sub-font-size = 42;
+          sub-border-size = 2.5;
+
+          # UI (disable built-in OSC/bar for uosc)
+          osc = false;
+          osd-bar = false;
+          border = false;
+
+          # Screenshots
+          screenshot-format = "png";
+          screenshot-directory = "~/Pictures/mpv";
+        };
+
+        scripts = with pkgs.mpvScripts; [
+          uosc # modern UI & track switcher
+          thumbfast # seekbar thumbnail previews
+        ];
+      };
+
+    };
+  };
+
   flake.modules.nixos.printing = { ... }: {
     services.printing.enable = true;
   };
