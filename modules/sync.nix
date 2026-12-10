@@ -20,24 +20,41 @@
     };
   };
 
-  flake.modules.nixos.syncthing = { ... }: {
-    networking.firewall = {
-      allowedTCPPorts = [ 22000 ];
-      allowedUDPPorts = [
-        22000
-        21027
-      ];
+  flake.modules.nixos.syncthing = { config, ... }: {
+    sops.secrets = {
+      syncthing-key = {
+        sopsFile = ../secrets/syncthing.yaml;
+        key = "${config.networking.hostName}/key";
+        owner = username;
+        restartUnits = [ "syncthing.service" ];
+      };
+      syncthing-cert = {
+        sopsFile = ../secrets/syncthing.yaml;
+        key = "${config.networking.hostName}/cert";
+        owner = username;
+        restartUnits = [ "syncthing.service" ];
+      };
     };
 
-    home-manager.users.${username}.services.syncthing = {
+    services.syncthing = {
       enable = true;
-      overrideDevices = true; # thiết bị thêm tay trên GUI sẽ bị xoá
-      overrideFolders = true; # thư mục thêm tay trên GUI sẽ bị xoá
+      user = username;
+      group = "users";
+      dataDir = "/home/${username}";
+      configDir = "/home/${username}/.local/state/syncthing";
+      openDefaultPorts = true; # 22000/tcp+udp, 21027/udp
+
+      key = config.sops.secrets.syncthing-key.path;
+      cert = config.sops.secrets.syncthing-cert.path;
+
+      overrideDevices = false;
+      overrideFolders = false;
 
       settings = {
         devices = {
           ms.id = "AKP46RR-2Z4T3C7-XIPNIH6-ITM4DPQ-IQWNUWU-4RO27GN-4FFSEQT-RBROOAH";
           ws.id = "2PZXX4D-Q3CIQG6-DYVJX2X-O3QAK5Z-SY7LASC-Y2QM2HN-TYPAP46-ET2R6QZ";
+          wm.id = "RKP3M77-3XFWUFP-2FU5IE2-ANL7A7C-6YHL5N4-AAHN6HC-VMSGLT6-K2PFPQG";
         };
 
         folders = {
@@ -53,6 +70,7 @@
             devices = [
               "ws"
               "ms"
+              "wm"
             ];
           };
           "data" = {
@@ -65,7 +83,7 @@
         };
 
         options = {
-          urAccepted = -1; # tắt usage reporting
+          urAccepted = -1; # Disable usage reporting
         };
       };
     };
