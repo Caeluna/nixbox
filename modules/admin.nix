@@ -35,7 +35,7 @@
       enable = true;
       settings = {
         PasswordAuthentication = false;
-        # root chỉ đăng nhập bằng key, dùng để deploy từ xa
+        # Allow root login via SSH key only (for remote deployments)
         PermitRootLogin = "prohibit-password";
       };
     };
@@ -46,11 +46,12 @@
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEOl7GqzGeKTTeydYgmJu7kEYAL4s+SPWfVuxGfdID83 neo@ms"
     ];
   };
-  flake.modules.nixos.sops = { config, ... }: {
+  flake.modules.nixos.sops = _: {
     imports = [ inputs.sops-nix.nixosModules.sops ];
 
     sops.age = {
-      sshKeyPaths = [ "${config.users.users.${username}.home}/.ssh/id_ed25519" ];
+      keyFile = "/var/lib/sops-nix/key.txt";
+      sshKeyPaths = [ ];
       generateKey = false;
     };
 

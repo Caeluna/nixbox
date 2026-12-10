@@ -367,6 +367,9 @@ hide_when_typing = true
 "Mod+Shift+s" = "spawn noctalia msg screenshot-region"
 # Shutdown 
 "Mod+X" = "spawn noctalia msg panel-toggle session"
+#zoom
+"Mod+Alt+WheelUp" = "zoom-in"
+"Mod+Alt+WheelDown" = "zoom-out"
 # ==============================================================================
 # Layout
 # New scrolling-layout windows start at half the output width. Without this
