@@ -47,9 +47,9 @@ show_cheatsheet = false
 # `umbriel outputs`.
 # https://docs.noctalia.dev/umbriel/configuration/#events
 #
-# [events]
-# lid_close = "umbriel msg output-disable eDP-1"
-# lid_open = "umbriel msg output-enable eDP-1"
+[events]
+ lid_close = "umbriel msg output-disable eDP-1"
+ lid_open = "umbriel msg output-enable eDP-1"
 
 # ==============================================================================
 # Screencast
@@ -65,15 +65,21 @@ show_cheatsheet = false
 # Outputs
 # Outputs are machine-specific. Run `umbriel outputs` to find names and modes.
 # https://docs.noctalia.dev/umbriel/outputs/
+[output.eDP-1]
+scale = 1.2
+color_profile = "edid"
+
+[output."eDP-1".layout.scrolling]
+default_extent_fraction = 0.5
 #
-# [output.DP-1]
+ [output.DP-1]
 # mode = "2560x1440@144"
 # position = [0, 0]
 # scale = 1.25
 # vrr = "fullscreen"
 # hdr = "auto"
 # sdr_transfer = "gamma22" # Or "srgb" for piecewise SDR decoding in HDR.
-# color_profile = "edid" # Or an ICC path. sdr_gamut = "srgb" enables SDR LUT mapping and optional vcgt calibration.
+ color_profile = "edid" # Or an ICC path. sdr_gamut = "srgb" enables SDR LUT mapping and optional vcgt calibration.
 # sdr_gamut = "srgb" # Map untagged SDR into the panel gamut; "native" stages no mapping.
 
 # ==============================================================================
@@ -195,6 +201,7 @@ numlock_toggle = true
 # down = "overview_spread"
 [input.cursor]
 hide_when_typing = true
+follows_focus = true #keep focus while resizes window
 # ==============================================================================
 # Global shortcut overrides use exact application and shortcut IDs.
 # An empty value disables a shortcut; new IDs still require physical approval.
@@ -234,70 +241,59 @@ hide_when_typing = true
 "XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
 
 # Focus and movement
-# Fucus left
-"Mod+a" = "window-focus-left"
-"Mod+Left" = "window-focus-left"
+# Left hand 
+"Mod+A" = "window-focus-left"
+"Mod+D" = "window-focus-right"
+"Mod+W" = "window-focus-or-workspace-up"
+"Mod+S" = "window-focus-or-workspace-down"
+
+"Mod+Shift+A" = "column-move-left"
+"Mod+Shift+D" = "column-move-right"
+"Mod+Shift+W" = "window-move-or-workspace-up"
+"Mod+Shift+S" = "window-move-or-workspace-down"
+
+# two hand
 "Mod+H" = "window-focus-left"
-"Mod+WheelUp" = "window-focus-left"
-
-#Focus Right
-"Mod+d" = "window-focus-right"
-"Mod+Right" = "window-focus-right"
 "Mod+L" = "window-focus-right"
-"Mod+WheelDown" = "window-focus-right"
+"Mod+K" = "window-focus-or-workspace-up"
+"Mod+J" = "window-focus-or-workspace-down"
 
+"Mod+Shift+H" = "column-move-left"
+"Mod+Shift+L" = "column-move-right"
+"Mod+Shift+K" = "window-move-or-workspace-up"
+"Mod+Shift+J" = "window-move-or-workspace-down"
 
+"Mod+Left" = "window-focus-left"
+"Mod+Right" = "window-focus-right"
+"Mod+Up" = "window-focus-or-workspace-up"
+"Mod+Down" = "window-focus-or-workspace-down"
 
-#move left
-"Mod+Shift+a" = "column-move-left"
 "Mod+Shift+Left" = "column-move-left"
-"Mod+Shift+WheelUp" = "column-move-left"
-
-#move Right
-"Mod+Shift+d" = "column-move-right"
 "Mod+Shift+Right" = "column-move-right"
-"Mod+Shift+WheelDown" = "column-move-right"
+"Mod+Shift+Up" = "window-move-or-workspace-up"
+"Mod+Shift+Down" = "window-move-or-workspace-down"
 
-#Focus down
-"Mod+Down" = "window-focus-down"
-"Mod+J" = "window-focus-down"
+# Key-Mouse
+"Mod+WheelUp" = { action = "window-focus-left", cooldown_ms = 150 }
+"Mod+WheelDown" = { action = "window-focus-right", cooldown_ms = 150 }
+"Mod+Shift+WheelUp" = { action = "column-move-left", cooldown_ms = 150 }
+"Mod+Shift+WheelDown" = { action = "column-move-right", cooldown_ms = 150 }
 
+"Mod+Alt+WheelUp" = { action = "window-focus-or-workspace-up", cooldown_ms = 150 }
+"Mod+Alt+WheelDown" = { action = "window-focus-or-workspace-down", cooldown_ms = 150 }
+"Mod+Alt+Shift+WheelUp" = { action = "window-move-or-workspace-up", cooldown_ms = 150 }
+"Mod+Alt+Shift+WheelDown" = { action = "window-move-or-workspace-down", cooldown_ms = 150 }
 
-#Focus up
-"Mod+Up" = "window-focus-up"
-"Mod+K" = "window-focus-up"
-
-#Move down
-"Mod+Shift+Down" = "window-move-down"
-
-#Move up
-"Mod+Shift+Up" = "window-move-up"
-
-
-#Focus down workspace
-"Mod+Ctrl+WheelDown" = { action = "workspace-next", cooldown_ms = 150 }
-"Mod+Ctrl+Down" = { action = "workspace-next", cooldown_ms = 150 }
-
-
-#Focus up workspace
-"Mod+Ctrl+WheelUp" = { action = "workspace-previous", cooldown_ms = 150 }
-"Mod+Ctrl+Up" = { action = "workspace-previous", cooldown_ms = 150 }
-
-#Move Down workspace
-"Mod+Ctrl+Shift+WheelDown" = "window-move-to-workspace-next"
-"Mod+Ctrl+Shift+Down" = "window-move-to-workspace-next"
-
-
-#Move Up workspace
-"Mod+Ctrl+Shift+WheelUp" = "window-move-to-workspace-previous"
-"Mod+Ctrl+Shift+Up" = "window-move-to-workspace-previous"
-
+"Mod+MouseForward" = { action = "window-focus-or-workspace-up", cooldown_ms = 150 }
+"Mod+MouseBack" = { action = "window-focus-or-workspace-down", cooldown_ms = 150 }
+"Mod+Shift+MouseForward" = { action = "window-move-or-workspace-up", cooldown_ms = 150 }
+"Mod+Shift+MouseBack" = { action = "window-move-or-workspace-down", cooldown_ms = 150 }
 
 # Window state and layout
 "Mod+T" = { action = "window-toggle-floating", repeat = false }
 "Mod+Shift+T" = { action = "window-focus-switch-floating", repeat = false }
 "Mod+P" = { action = "window-toggle-pinned", repeat = false }
-"Mod+M" = { action = "window-toggle-maximize-to-edges", repeat = false }
+# "Mod+M" = { action = "window-toggle-maximize-to-edges", repeat = false }
 "Mod+F" = { action = "window-toggle-fullscreen", repeat = false }
 "Mod+Ctrl+F" = { action = "window-toggle-maximize", repeat = false }
 "Mod+Alt+F" = { action = "window-toggle-windowed-fullscreen", repeat = false }
@@ -313,7 +309,7 @@ hide_when_typing = true
 "Mod+Ctrl+Period" = "window-consume-from-right"
 # Needs layout.mode = "dwindle".
 # "Mod+Alt+T" = "layout-toggle-split"
-"Mod+W" = { action = "column-toggle-tabbed", repeat = false }
+"Mod+G" = { action = "column-toggle-tabbed", repeat = false }
 "Mod+Alt+Right" = "column-focus-tab-next"
 "Mod+Alt+Left" = "column-focus-tab-previous"
 # Magnify the output under the pointer, following it.
@@ -356,20 +352,21 @@ hide_when_typing = true
 "Mod+Shift+9" = "window-move-to-workspace --index 9"
 
 # Scratchpad
-"Mod+Shift+Space" = { action = "window-move-to-scratchpad", repeat = false }
-"Mod+Space" = "scratchpad-toggle"
-"Mod+Ctrl+Space" = { action = "window-restore-from-scratchpad", repeat = false }
-"Mod+Tab" = "scratchpad-focus-next"
+"Mod+Shift+Space" = { action = "window-move-to-scratchpad stash", repeat = false }
+"Mod+Space" = "scratchpad-toggle stash"
+"Mod+Ctrl+Space" = { action = "window-restore-from-scratchpad stash", repeat = false }
+"Mod+Tab" = "scratchpad-focus-next stash"
+
+"Mod+M" = "scratchpad-toggle music"
 # screenshot
 "Print" = "spawn noctalia msg screenshot-region"
 "Ctrl+Print" = "spawn noctalia msg screenshot-fullscreen"
 "Alt+Print" = "spawn noctalia msg screenshot-window"
-"Mod+Shift+s" = "spawn noctalia msg screenshot-region"
 # Shutdown 
 "Mod+X" = "spawn noctalia msg panel-toggle session"
 #zoom
-"Mod+Alt+WheelUp" = "zoom-in"
-"Mod+Alt+WheelDown" = "zoom-out"
+"Mod+Ctrl+WheelUp" = "zoom-in"
+"Mod+Ctrl+WheelDown" = "zoom-out"
 # ==============================================================================
 # Layout
 # New scrolling-layout windows start at half the output width. Without this
@@ -378,7 +375,7 @@ hide_when_typing = true
 # https://docs.noctalia.dev/umbriel/layout/
 [layout]
 # mode = "scrolling" # "scrolling", "dwindle", "master", or "stacking".
-extent_presets = [0.333, 0.5, 0.667, 1]
+extent_presets = [0.333, 0.5, 0.667]
 gap = 3
 
 # What a tiled or stacking window's own maximize button does: "column" uses
@@ -386,7 +383,7 @@ gap = 3
 # or borders. The window-toggle-maximize action is unaffected.
 # client_maximize = "column"
 
-[layout.stacking]
+# [layout.stacking]
 # drop_zones = false # Disable edge and corner drop zones when dragging in the stacking layout.
 # What each drop zone does with a window dropped on it: "region" puts it in the zone's
 # half or quarter, "maximize" maximizes it instead, and "none" leaves the zone empty.
@@ -394,8 +391,8 @@ gap = 3
 # [layout.stacking.drop_zone_actions]
 # top = "maximize"
 
-[layout.scrolling]
-default_extent_fraction = 0.5
+# [layout.scrolling]
+# default_extent_fraction = 0.5
 # Center the window picked in the overview, as column-center would.
 # center_on_overview_select = true
 
@@ -433,7 +430,8 @@ default_extent_fraction = 0.5
 # kind = "backdrop"
 # shader = "glass.glsl"
 # [[window_rule]]
-# backdrop_effect = "glass" # "off" restores the configured native blur.
+# backdrop_effect = "glass"# backdrop_effect = "glass" # "off" restores the configured native blur.
+ # "off" restores the configured native blur.
 
 # Blur windows over the cached wallpaper blur. Set blur_optimized = false to
 # include overlapping windows behind them, at a GPU cost on every frame that
@@ -490,9 +488,9 @@ default_pinned = true
 # title_bar = "on"
 
 # Keep compositor shortcuts available while a virtual machine window is focused.
-# [[window_rule]]
-# match.app_id = "^virt-manager$"
-# allow_shortcuts_inhibit = false
+[[window_rule]]
+match.app_id = "^virt-manager$"
+allow_shortcuts_inhibit = false
 
 # Keep an application drawing while it is hidden on another workspace, for programs whose other work stalls without it.
 # [[window_rule]]
@@ -519,20 +517,33 @@ default_pinned = true
 # default_scrolling_extent = 1
 
 # Named scratchpads can launch an application when toggled while empty.
-# [[scratchpad]]
-# name = "music"
-# spawn_when_empty = "spotify"
+[[scratchpad]]
+name = "music"
+spawn_when_empty = """sh -c '
+  foot --app-id=music-tui youtube-tui &
+  sleep 0.25
+  foot --app-id=music-tui spotatui &
+  sleep 0.25
+  umbriel msg action window-focus-left
+  foot --app-id=music-tui termusic &
+'"""
 # Hide the scratchpad when its last window closes, so the next toggle relaunches.
-# hide_when_empty = true
+hide_when_empty = true
 # Preserve each window's current size proportions when moving between monitors.
-# proportional_size = true
+proportional_size = true
 # A shown scratchpad hides when you click or focus a window behind it. Turn this off to keep it up instead.
 # modal = false
 # A shown scratchpad hides when you switch workspace. Turn this on to keep it up across workspaces.
 # sticky = true
 # Tile the scratchpad's windows instead of floating them; takes the [[workspace]] layout keys.
-# layout.mode = "dwindle"
+layout.mode = "dwindle"
 
+[[window_rule]]
+match.app_id = "music-tui"
+default_scratchpad = "music"
+
+[[scratchpad]]
+name = "stash"
 # [[window_rule]]
 # match.app_id = "^spotify$"
 # default_scratchpad = "music"
@@ -644,8 +655,8 @@ action = "overview-open"
 
 # Keep notifications visible locally but absent from screenshots and recordings.
 # https://docs.noctalia.dev/umbriel/layer-rules/#hide-a-layer-from-screenshots
-# [[layer_rule]]
-# match.namespace = "^noctalia-notification$"
-# block_capture = true
+[[layer_rule]]
+match.namespace = "^noctalia-notification$"
+block_capture = true
 #
 
