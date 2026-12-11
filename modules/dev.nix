@@ -18,7 +18,6 @@
 
         # Web / Next.js
         vtsls # Neovim (LazyVim), Zed
-        typescript-language-server # Helix mặc định dùng
         vscode-langservers-extracted # html, css, json, eslint
         tailwindcss-language-server
         prettier
@@ -27,10 +26,12 @@
         ripgrep
         fd
         lazygit
+
+        codex
+        opencode
       ];
 
       programs = {
-        codex.enable = true;
         zed-editor.enable = true;
         neovim = {
           enable = true;

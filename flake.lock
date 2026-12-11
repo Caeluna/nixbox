@@ -146,6 +146,27 @@
         "type": "github"
       }
     },
+    "ngosen": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796982203,
+        "narHash": "sha256-EUl9yUEIkPHo1H2xCvtUHhi9yWmrOyOaY/BhvToB8zg=",
+        "owner": "ngosen",
+        "repo": "ngosen",
+        "rev": "dde45180388de1b3a4559b4e830b54fab09062c3",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ngosen",
+        "ref": "ngosen-1.15.3-1",
+        "repo": "ngosen",
+        "type": "github"
+      }
+    },
     "nix-filter": {
       "locked": {
         "lastModified": 1757882181,
@@ -258,6 +279,7 @@
         "home-manager": "home-manager",
         "import-tree": "import-tree",
         "luciole": "luciole",
+        "ngosen": "ngosen",
         "nix-flatpak": "nix-flatpak",
         "nixpkgs": "nixpkgs_2",
         "noctalia": "noctalia",

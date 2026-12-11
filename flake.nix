@@ -58,6 +58,10 @@
       url = "github:winapps-org/winapps";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    ngosen = {
+      url = "github:ngosen/ngosen/ngosen-1.15.3-1";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =

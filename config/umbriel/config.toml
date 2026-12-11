@@ -219,7 +219,7 @@ follows_focus = true #keep focus while resizes window
 [keybinds]
 
 # Applications and session
-"Mod+Return" = { action = "spawn ghostty", repeat = false }
+"Mod+Return" = { action = "spawn kitty -1", repeat = false }
 "Mod" = "spawn noctalia msg panel-toggle launcher"
 "Mod+B" = "spawn zen-beta"
 "Mod+E" = "spawn ghostty -e yazi"
@@ -517,16 +517,25 @@ allow_shortcuts_inhibit = false
 # default_scrolling_extent = 1
 
 # Named scratchpads can launch an application when toggled while empty.
+
 [[scratchpad]]
 name = "music"
-spawn_when_empty = """sh -c '
-  foot --app-id=music-tui youtube-tui &
-  sleep 0.25
-  foot --app-id=music-tui spotatui &
-  sleep 0.25
-  umbriel msg action window-focus-left
-  foot --app-id=music-tui termusic &
-'"""
+spawn_when_empty = '''sh -c '
+  sock="${XDG_RUNTIME_DIR}/foot-${WAYLAND_DISPLAY}.sock"
+
+  # Chỉ khởi động foot server khi socket chưa tồn tại, rồi đợi socket xuất hiện
+  if [ ! -S "$sock" ]; then
+    foot --server &
+    i=0
+    while [ ! -S "$sock" ] && [ $i -lt 40 ]; do sleep 0.05; i=$((i+1)); done
+  fi
+
+  spawn() { footclient --no-wait --app-id=music-tui "$@"; sleep 0.25; }
+
+  spawn youtube-tui
+  spawn spotatui
+'
+'''
 # Hide the scratchpad when its last window closes, so the next toggle relaunches.
 hide_when_empty = true
 # Preserve each window's current size proportions when moving between monitors.
