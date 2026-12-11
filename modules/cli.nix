@@ -17,6 +17,7 @@
         unar
         fastfetch
         btop
+        kitty
       ];
       programs = {
         git = {
@@ -42,7 +43,6 @@
           };
           interactiveShellInit = "set fish_greeting";
         };
-        ghostty.enable = true;
         foot.enable = true;
         eza = {
           enable = true;
