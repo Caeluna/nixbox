@@ -1,10 +1,2 @@
-config/yazi/plugins/
-config/yazi/state/
-config/yazi/keymap.toml
-config/zed/themes/
-config/zed/keymap.json
-config/winapps/winapps.conf
-
-# symlink do nix build / nixos-rebuild build tạo ra
 result
 result-*

@@ -1,0 +1,12 @@
+[[mgr.prepend_keymap]]
+on   = ["g", "m"]
+run  = "cd /run/media/neo"
+desc = "Go to mounted drives"
+
+[[mgr.prepend_keymap]]
+on   = ["u", "m"]
+run  = [
+  'shell --block -- dir=$(findmnt -no TARGET -T .); case "$dir" in /run/media/*) dev=$(findmnt -no SOURCE "$dir"); cd / && udisksctl unmount -b "$dev" || { echo "Unmount lỗi"; read -r _; } ;; *) echo "Không ở trong ổ ngoài"; read -r _ ;; esac',
+  "cd ~",
+]
+desc = "Unmount this disk"

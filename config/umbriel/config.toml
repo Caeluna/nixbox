@@ -222,7 +222,7 @@ follows_focus = true #keep focus while resizes window
 "Mod+Return" = { action = "spawn kitty -1", repeat = false }
 "Mod" = "spawn noctalia msg panel-toggle launcher"
 "Mod+B" = "spawn zen-beta"
-"Mod+E" = "spawn ghostty -e yazi"
+"Mod+E" = "spawn kitty -e yazi"
 "Mod+Q" = { action = "window-close", repeat = false }
 "Alt+F4" = { action = "window-close", repeat = false }
 "Mod+Escape" = "session-quit"
