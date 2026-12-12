@@ -50,7 +50,7 @@
             RDP_SCALE=100
             MULTIMON="false"
             DEBUG="true"
-            VM_NAME="10"
+            VM_NAME="w10"
             AUTOPAUSE="on"
             AUTOPAUSE_TIME="300"
           '';

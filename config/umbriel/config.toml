@@ -489,8 +489,10 @@ default_pinned = true
 
 # Keep compositor shortcuts available while a virtual machine window is focused.
 [[window_rule]]
-match.app_id = "^virt-manager$"
+match.title = "w10 on QEMU/KVM"
 allow_shortcuts_inhibit = false
+default_workspace = 4
+default_fullscreen = true
 
 # Keep an application drawing while it is hidden on another workspace, for programs whose other work stalls without it.
 # [[window_rule]]
