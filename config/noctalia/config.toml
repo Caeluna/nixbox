@@ -1,19 +1,9 @@
 
-# ==========================================
-# 1. CẤU HÌNH CHUNG & GIAO DIỆN
-# ==========================================
-[audio]
-colorize_icons = false
-enable_overdrive = true
-
 [location]
 address = "Hai Phong"
 
-[weather]
-unit = "metric"
-
 [osd]
-enabled = false
+kinds = { keyboard_layout = false, custom = false }
 
 [notification]
 background_opacity = 0.9
@@ -24,33 +14,22 @@ enabled = [ "noctalia/umbriel-companion" ]
 
 [theme]
 builtin = "Noctalia"
-community_palette = "ADW"
-mode = "dark"
 shell_mode = "dark"
-source = "builtin"
-wallpaper_scheme = "m3-rainbow"
 
 [wallpaper]
 directory = "~/Pictures/Wallpapers"
 fill_mode = "stretch"
-transition_on_startup = true
 
     [wallpaper.automation]
     enabled = true
     interval_seconds = 3600
     order = "random"
-    recursive = true
 
 [shell]
 app_icon_color = "error"
-settings_expand_all_groups = true
 settings_window_translucent = true
-telemetry_enabled = true
 time_format = "{:%-I:%M %p}"
 umbriel_audio_provider_enabled = true
-
-    [shell.animation]
-    speed = 0.5
 
     [shell.greeter_sync]
     auto_sync = true
@@ -63,7 +42,6 @@ umbriel_audio_provider_enabled = true
 
     [shell.panel]
     launcher_placement = "floating"
-    launcher_position = "auto"
     open_near_click_launcher = true
 
     [shell.screenshot]
@@ -71,33 +49,19 @@ umbriel_audio_provider_enabled = true
     remember_last_region = true
     show_cursor = true
 
-# ==========================================
-# 2. THANH BAR & CÁC WIDGET TRÊN BAR
-# ==========================================
-[bar.default]
+
+[bar.main]
 background_opacity = 0.8
 margin_ends = 0
 padding = 10
 radius = 0
 start = [ "launcher", "workspaces", "bar" ]
 center = [ "group:group_center" ]
-    end = [
-        "clipboard",
-        "volume",
-        "brightness",
-        "control-center",
-        "tray",
-        "notifications",
-        "network",
-        "bluetooth",
-        "theme_mode",
-        "battery",
-        "session"
-    ]
+end = [ "tray", "notifications", "clipboard", "network", "bluetooth", "volume", "brightness", "battery", "control-center", "session" ]
 
-    [[bar.default.capsule_group]]
+    [[bar.main.capsule_group]]
     id = "group_center"
-    members = ["media", "audio_visualizer", "date"]
+    members = [ "media", "audio_visualizer", "date" ]
     fill = "secondary_container"
     opacity = 1
     border = "outline_variant"
@@ -105,9 +69,7 @@ center = [ "group:group_center" ]
     radius = 999.0
 
     [widget.date]
-    font_scale = 1
     format = "{:%a, %d %b · %H:%M}"
-    scale = 1.1
 
     [widget.media]
     art_size = 20
@@ -117,76 +79,42 @@ center = [ "group:group_center" ]
     title_scroll = "always"
 
     [widget.audio_visualizer]
-    show_wave = false
     bands = 64
-    reversed = false
     show_when_idle = true
     width = 512
-    color_1 = "primary"
-    color_2 = "secondary"
 
 [widget.launcher]
-custom_image = "/home/neo/nixbox/assets/icon/nixos.png"
-glyph = "brand-snowflake"
-scale = 1
+custom_image = "/home/neo/nixbox/assets/icon/logo.svg"
 
 [widget.bar]
 show_layout_name = false
 type = "noctalia/umbriel-companion:bar"
-
 
 [widget.network]
 peek = true
 
 [widget.battery]
 device = "/org/freedesktop/UPower/devices/battery_BAT0"
-display_mode = "graphic"
 
 [battery.device."/org/freedesktop/UPower/devices/battery_BAT0"]
 warning_threshold = 15
+display_mode = "graphic"
 
 [control_center]
 width = 680
 
-# ==========================================
-# 3. DOCK, LOCKSCREEN & NGUỒN (IDLE)
-# ==========================================
 [dock]
-background_opacity = 0.5
 enabled = false
-icon_size = 40
-main_axis_padding = 10
-pinned = [ "foot", "zen-beta" ]
-reserve_space = false
-smart_auto_hide = true
 
 [lockscreen]
 blur_intensity = 0.35
-wallpaper = "/home/neo/nixbox/assets/wallpapers/cyberpunk.png"
+wallpaper = "/home/neo/Pictures/wallpaper/cyberpunk.png"
 
 [idle]
-behavior_order = [ "lock", "screen-off", "lock-and-suspend" ]
-
-    [idle.behavior.lock]
-    action = "lock"
-    enabled = true
-    timeout = 600.0
-
-    [idle.behavior.screen-off]
-    action = "screen_off"
-    enabled = true
-    timeout = 660.0
-
-    [idle.behavior.lock-and-suspend]
-    action = "lock_and_suspend"
-    enabled = true
-    timeout = 900.0
-
+behavior = { lock = { timeout = 600.0 }, screen-off = { timeout = 660.0 }, lock-and-suspend = { timeout = 900.0 } }
 
 [theme.templates]
-enable_builtin_templates = true
 builtin_ids = [ "btop", "umbriel", "luciole" ]
-enable_community_templates = true
 community_ids = [ "zen-browser", "zed", "inkscape", "gimp" ]
 
 [theme.templates.user.palette]

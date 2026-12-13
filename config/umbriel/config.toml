@@ -201,7 +201,7 @@ numlock_toggle = true
 # down = "overview_spread"
 [input.cursor]
 hide_when_typing = true
-follows_focus = true #keep focus while resizes window
+# follows_focus = true #keep focus while resizes window
 # ==============================================================================
 # Global shortcut overrides use exact application and shortcut IDs.
 # An empty value disables a shortcut; new IDs still require physical approval.
@@ -220,7 +220,7 @@ follows_focus = true #keep focus while resizes window
 
 # Applications and session
 "Mod+Return" = { action = "spawn kitty -1", repeat = false }
-"Mod" = "spawn noctalia msg panel-toggle launcher"
+"Mod+Z" = "spawn noctalia msg panel-toggle launcher"
 "Mod+B" = "spawn zen-beta"
 "Mod+E" = "spawn kitty -e yazi"
 "Mod+Q" = { action = "window-close", repeat = false }
@@ -506,10 +506,10 @@ default_fullscreen = true
 # block_capture = true
 
 # Keep one application's modal dialogs as ordinary windows.
-# [[window_rule]]
-# match.app_id = "^gimp"
-# match.is_dialog = true
-# attach_to_parent = false
+[[window_rule]]
+match.app_id = "^gimp"
+match.is_dialog = true
+attach_to_parent = false
 
 # Size a window differently on each monitor. match.output accepts a connector
 # name ("HDMI-A-1") or a monitor descriptor as `umbriel outputs` prints it.
@@ -535,7 +535,6 @@ spawn_when_empty = '''sh -c '
   spawn() { footclient --no-wait --app-id=music-tui "$@"; sleep 0.25; }
 
   spawn youtube-tui
-  spawn spotatui
 '
 '''
 # Hide the scratchpad when its last window closes, so the next toggle relaunches.
@@ -565,10 +564,10 @@ name = "stash"
 # windowed_fullscreen = true
 
 # Give scratchpad windows their own border colors.
-# [[window_rule]]
-# match.is_scratchpad = true
-# border_color_focused = "#E5C07BFF"
-# border_color_unfocused = "#5C4A2AFF"
+[[window_rule]]
+match.is_scratchpad = true
+border_color_focused = "#BB9AF7FF"
+border_color_unfocused = "#413659FF"
 
 # Hide enabled title bars only while a window is maximized to edges.
 # [[window_rule]]
@@ -624,9 +623,18 @@ blur_optimized = true
 #
 [hot_corners.top_left]
 enabled = true
-delay_ms = 500
+delay_ms = 300
 action = "overview-open"
 
+[hot_corners.bottom_left]
+enabled = true
+delay_ms = 150
+action = "window-focus-left"
+
+[hot_corners.bottom_right]
+enabled = true
+delay_ms = 150
+action = "window-focus-right"
 # Window-rule opacity and blur fade on focus changes by default. Disable this
 # independently of border fades, or choose its own duration and curve.
 # [animation.windows_opacity]
