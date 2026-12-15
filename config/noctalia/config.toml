@@ -2,9 +2,6 @@
 [location]
 address = "Hai Phong"
 
-[osd]
-kinds = { keyboard_layout = false, custom = false }
-
 [notification]
 background_opacity = 0.9
 colorize_icons = true
@@ -20,10 +17,10 @@ shell_mode = "dark"
 directory = "~/Pictures/Wallpapers"
 fill_mode = "stretch"
 
-    [wallpaper.automation]
-    enabled = true
-    interval_seconds = 3600
-    order = "random"
+[wallpaper.automation]
+enabled = true
+interval_seconds = 3600
+order = "random"
 
 [shell]
 app_icon_color = "error"
@@ -31,24 +28,22 @@ settings_window_translucent = true
 time_format = "{:%-I:%M %p}"
 umbriel_audio_provider_enabled = true
 
-    [shell.greeter_sync]
-    auto_sync = true
+[shell.greeter_sync]
+auto_sync = true
 
-    [shell.launcher]
-    default_view = "recent"
-    fetch_exchange_rates = false
-    show_app_actions = true
-    sort_by_usage = true
+[shell.launcher]
+sort_by_usage = true
 
-    [shell.panel]
-    launcher_placement = "floating"
-    open_near_click_launcher = true
+[shell.panel]
+transparency_mode = "soft"
+launcher_placement = "floating"
+open_near_click_launcher = true
+launcher_position = "auto"
 
-    [shell.screenshot]
-    region_modifier = "super"
-    remember_last_region = true
-    show_cursor = true
-
+[shell.screenshot]
+region_modifier = "super"
+remember_last_region = true
+show_cursor = true
 
 [bar.main]
 background_opacity = 0.8
@@ -59,29 +54,26 @@ start = [ "launcher", "workspaces", "bar" ]
 center = [ "group:group_center" ]
 end = [ "tray", "notifications", "clipboard", "network", "bluetooth", "volume", "brightness", "battery", "control-center", "session" ]
 
-    [[bar.main.capsule_group]]
-    id = "group_center"
-    members = [ "media", "audio_visualizer", "date" ]
-    fill = "secondary_container"
-    opacity = 1
-    border = "outline_variant"
-    border_width = 1.0
-    radius = 999.0
+[[bar.main.capsule_group]]
+id = "group_center"
+members = [ "media", "audio_visualizer", "date", "clock" ]
+fill = "secondary_container"
+opacity = 1
+border = "outline_variant"
+border_width = 1.0
+radius = 20
 
-    [widget.date]
-    format = "{:%a, %d %b · %H:%M}"
+[widget.media]
+art_size = 20
+hide_artist = true
+hide_when_no_media = true
+max_length = 200
+title_scroll = "always"
 
-    [widget.media]
-    art_size = 20
-    hide_artist = true
-    hide_when_no_media = true
-    max_length = 200
-    title_scroll = "always"
-
-    [widget.audio_visualizer]
-    bands = 64
-    show_when_idle = true
-    width = 512
+[widget.audio_visualizer]
+bands = 64
+show_when_idle = true
+width = 512
 
 [widget.launcher]
 custom_image = "/home/neo/nixbox/assets/icon/logo.svg"
@@ -93,13 +85,6 @@ type = "noctalia/umbriel-companion:bar"
 [widget.network]
 peek = true
 
-[widget.battery]
-device = "/org/freedesktop/UPower/devices/battery_BAT0"
-
-[battery.device."/org/freedesktop/UPower/devices/battery_BAT0"]
-warning_threshold = 15
-display_mode = "graphic"
-
 [control_center]
 width = 680
 
@@ -108,8 +93,6 @@ enabled = false
 
 [lockscreen]
 blur_intensity = 0.35
-wallpaper = "/home/neo/Pictures/wallpaper/cyberpunk.png"
-
 
 [idle]
 behavior_order = ["lock", "screen-off", "suspend"]
