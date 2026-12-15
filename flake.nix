@@ -59,7 +59,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     ngosen = {
-      url = "github:ngosen/ngosen/ngosen-1.15.3-1";
+      url = "github:ngosen/ngosen";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };

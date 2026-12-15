@@ -1,6 +1,6 @@
 { inputs, username, ... }:
 {
-  flake.modules.nixos.desktop-un = { pkgs, ... }: {
+  flake.modules.nixos.desktop-un = _: {
     imports = [
       inputs.umbriel.nixosModules.default
       inputs.noctalia.nixosModules.default
@@ -16,15 +16,11 @@
         "umbriel.cachix.org-1:JfNq/2yg2S6D6z4Z2dVSZrZlDPQTKtexB6GAVLD98nw="
       ];
     };
-    environment.systemPackages = with pkgs; [
-      wayland
-      qt6.qtwayland
-      glib
-    ];
+
     services.displayManager.noctalia-greeter = {
       enable = true;
       passwordlessSyncUsers = [ username ];
-      # settings.session.default = "umbriel";
+      settings.session.default = "umbriel";
     };
     security.polkit.enable = true;
 
@@ -73,50 +69,11 @@
       ];
     };
   };
-  flake.modules.nixos.fcitx5 =
-    { pkgs, lib, ... }:
-    let
-      ngosen-nogui =
-        inputs.ngosen.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs
-          (old: {
-            pname = "fcitx5-ngosen-nogui";
-
-            # Bỏ cửa sổ cài đặt Python (kèm ngosen-check, ngosen-save-log)
-            postPatch = (old.postPatch or "") + ''
-              sed -i '/add_subdirectory(settings-gui)/d' CMakeLists.txt
-            '';
-
-            # python3 thường chỉ dùng lúc dựng, không có PyQt6/Qt lúc chạy
-            nativeBuildInputs = with pkgs; [
-              cargo
-              cmake
-              gettext
-              kdePackages.extra-cmake-modules
-              librsvg
-              ninja
-              pkg-config
-              python3
-              rustc
-            ];
-            buildInputs = with pkgs; [
-              fcitx5
-              kdePackages.extra-cmake-modules
-            ];
-
-            # Test settings_gui_install cần phần vừa bỏ
-            doCheck = false;
-
-            # Bỏ wrapQtApp cho fcitx5-ngosen-settings, chỉ giữ rpath libxcb
-            postFixup = ''
-              patchelf --add-rpath ${lib.makeLibraryPath [ pkgs.libxcb ]} $out/lib/fcitx5/libngosen.so
-            '';
-          });
-    in
-    {
-      i18n.inputMethod = {
-        enable = true;
-        type = "fcitx5";
-        fcitx5.addons = [ ngosen-nogui ];
-      };
+  flake.modules.nixos.fcitx5 = { pkgs, ... }: {
+    i18n.inputMethod = {
+      enable = true;
+      type = "fcitx5";
+      fcitx5.addons = [ inputs.ngosen.packages.${pkgs.stdenv.hostPlatform.system}.default ];
     };
+  };
 }

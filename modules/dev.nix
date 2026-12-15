@@ -20,14 +20,12 @@
         vtsls # Neovim (LazyVim), Zed
         vscode-langservers-extracted # html, css, json, eslint
         tailwindcss-language-server
-        prettier
 
         # công cụ cho editor
         ripgrep
         fd
         lazygit
 
-        codex
         opencode
       ];
 
@@ -40,7 +38,6 @@
           vimAlias = true;
           sideloadInitLua = true;
           extraPackages = with pkgs; [
-            curl
             gcc
             tree-sitter
           ];
