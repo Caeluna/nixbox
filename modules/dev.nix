@@ -3,9 +3,6 @@
   flake.modules.nixos.dev = { pkgs, ... }: {
     home-manager.users.${username} = {
       home.packages = with pkgs; [
-        # runtime
-        nodejs
-        pnpm
 
         # Nix
         nixd
@@ -16,11 +13,6 @@
         lua-language-server
         stylua
 
-        # Web / Next.js
-        vtsls # Neovim (LazyVim), Zed
-        vscode-langservers-extracted # html, css, json, eslint
-        tailwindcss-language-server
-
         # công cụ cho editor
         ripgrep
         fd
@@ -30,6 +22,11 @@
       ];
 
       programs = {
+        direnv = {
+          enable = true;
+          nix-direnv.enable = true;
+          enableFishIntegration = true;
+        };
         zed-editor.enable = true;
         neovim = {
           enable = true;

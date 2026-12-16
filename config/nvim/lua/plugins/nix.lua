@@ -1,9 +1,9 @@
 return {
-  -- disable Mason
+  -- Tools come from Nix PATH, so Mason is disabled (affects all languages)
   { "mason-org/mason.nvim", enabled = false },
   { "mason-org/mason-lspconfig.nvim", enabled = false },
 
-  -- LSP: use nixd
+  -- LSP: nixd instead of nil_ls
   {
     "neovim/nvim-lspconfig",
     opts = {
