@@ -5,9 +5,7 @@ in
 {
   imports = [
     ./hardware-configuration.nix
-    modules.nixos.workstation
-    modules.nixos.disko-btrfs
-    modules.nixos.intel-graphics
+    modules.nixos.ms
   ];
   disko.devices.disk.main.device = "/dev/disk/by-id/nvme-KINGSTON_SNV3S500G_50026B7283A4DB47";
   networking.hostName = "ms";

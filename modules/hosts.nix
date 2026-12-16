@@ -24,6 +24,7 @@ in
   flake.modules.nixos.workstation = { pkgs, ... }: {
     imports = with config.flake.modules.nixos; [
       base
+      disko-btrfs
       systemd-boot
       bluetooth
       audio
@@ -41,12 +42,50 @@ in
       sops
       office
       multimedia
-      printing
       fcitx5
       fonts
       syncthing
       dropbox
     ];
     boot.kernelPackages = pkgs.linuxPackages_latest;
+  };
+  flake.modules.nixos.server = {
+    imports = with config.flake.modules.nixos; [
+      base
+      cli-server
+      openssh
+    ];
+  };
+  flake.modules.nixos.ws = {
+    imports = with config.flake.modules.nixos; [
+      workstation
+      amd-graphics
+      gaming
+      ollama
+      filen-sync
+      ws-printing
+    ];
+  };
+
+  flake.modules.nixos.ms = {
+    imports = with config.flake.modules.nixos; [
+      workstation
+      intel-graphics
+      ms-printing
+    ];
+  };
+  flake.modules.nixos.pi = {
+    imports = with config.flake.modules.nixos; [
+      server
+      rustdesk-server
+    ];
+  };
+  flake.modules.nixos.trudy = {
+    imports = with config.flake.modules.nixos; [
+      disko-btrfs
+      systemd-boot
+      server
+      opencloud
+    ];
   };
 }

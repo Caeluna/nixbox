@@ -78,9 +78,73 @@
     };
   };
 
-  flake.modules.nixos.printing = { ... }: {
-    services.printing.enable = true;
+  flake.modules.nixos.ws-printing = { pkgs, ... }: {
+    services.printing = {
+      enable = true;
+      browsing = true;
+      drivers = with pkgs; [ samsung-unified-linux-driver ];
+    };
+    services.avahi = {
+      enable = true;
+      nssmdns4 = true;
+      openFirewall = true;
+    };
+    hardware.sane.enable = true;
   };
+
+  flake.modules.nixos.ms-printing = { pkgs, ... }: {
+    # PRINTING - CUPS
+    services.printing = {
+      enable = true;
+      browsing = true;
+
+      drivers = with pkgs; [
+        # -- GENERIC PRINTER DRIVERS
+        # gutenprint
+        # foomatic-db
+        # foomatic-db-ppds
+        # foomatic-db-nonfree
+
+        # -- HP
+        # hplip
+        hplipWithPlugin
+
+        # -- BROTHER
+        brlaser
+        # brgenml1lpr
+        # brgenml1cupswrapper
+
+        # -- SAMSUNG / HP 135w
+        # splix
+        samsung-unified-linux-driver
+
+        # -- EPSON / CANON
+        # epson-escpr
+        epson-escpr2
+        # cnijfilter2
+      ];
+    };
+
+    # USB PRINTING
+    services.ipp-usb.enable = true;
+
+    # NETWORK PRINTER DISCOVERY
+    services.avahi = {
+      enable = true;
+      nssmdns4 = true;
+      openFirewall = true;
+    };
+
+    # OPTIONAL GUI
+    # programs.system-config-printer.enable = true;
+
+    # SCANNING
+    hardware.sane.enable = true;
+
+    # OPTIONAL: Remote scanning over network
+    # services.saned.enable = true;
+  };
+
   flake.modules.nixos.appimage = { ... }: {
     programs.appimage = {
       enable = true;

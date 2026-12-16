@@ -5,12 +5,7 @@ in
 {
   imports = [
     ./hardware-configuration.nix
-    modules.nixos.workstation
-    modules.nixos.disko-btrfs
-    modules.nixos.amd-graphics
-    modules.nixos.gaming
-    modules.nixos.ollama
-    modules.nixos.filen-sync
+    modules.nixos.ws
   ];
   networking.hostName = "ws";
   disko.devices.disk.main.device = "/dev/disk/by-id/nvme-WDC_PC_SN730_SDBQNTY-512G-1001_2134BN451902";
