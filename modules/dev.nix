@@ -13,11 +13,6 @@
         lua-language-server
         stylua
 
-        # công cụ cho editor
-        ripgrep
-        fd
-        lazygit
-
         opencode
       ];
 
@@ -37,6 +32,9 @@
           extraPackages = with pkgs; [
             gcc
             tree-sitter
+            ripgrep
+            fd
+            lazygit
           ];
         };
       };

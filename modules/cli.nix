@@ -19,6 +19,9 @@
         btop
         kitty
         jq
+        ripgrep
+        fd
+        lazygit
       ];
       programs = {
         git = {
