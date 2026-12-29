@@ -95,7 +95,7 @@ enabled = false
 blur_intensity = 0.35
 
 [idle]
-behavior_order = ["lock", "screen-off", "suspend"]
+behavior_order = ["lock", "screen-off", "poweroff"]
 
 [idle.behavior.lock]
 enabled = true
@@ -107,9 +107,9 @@ enabled = true
 action = "screen_off"
 timeout = 660.0
 
-[idle.behavior.suspend]
+[idle.behavior.poweroff]
 enabled = true
-action = "lock_and_suspend"
+action = "poweroff"
 timeout = 900.0
 
 [theme.templates]
