@@ -64,6 +64,7 @@ in
       ollama
       filen-sync
       ws-printing
+      data-disk
     ];
   };
 

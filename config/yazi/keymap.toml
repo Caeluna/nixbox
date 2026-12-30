@@ -2,7 +2,10 @@
 on   = ["g", "m"]
 run  = "cd /run/media/neo"
 desc = "Go to mounted drives"
-
+[[mgr.prepend_keymap]]
+on   = ["g", "s"]
+run  = "cd /mnt/data"
+desc = "Go to sda"
 [[mgr.prepend_keymap]]
 on   = ["u", "m"]
 run  = [

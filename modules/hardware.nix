@@ -22,4 +22,16 @@
   flake.modules.nixos.amd-graphics = { ... }: {
     hardware.graphics.enable = true;
   };
+  flake.modules.nixos.data-disk = {
+    fileSystems."/mnt/data" = {
+      device = "/dev/disk/by-uuid/2113bf41-faf7-4e03-a320-5e01e9b2735c";
+      fsType = "btrfs";
+      options = [
+        "defaults"
+        "nofail"
+        "noatime"
+        "compress=zstd:1"
+      ];
+    };
+  };
 }
